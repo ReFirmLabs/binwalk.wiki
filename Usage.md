@@ -61,28 +61,6 @@ DECIMAL         HEX             DESCRIPTION
 ```
 ***
 
-<a name="cast"></a>
-### -C, --cast</h3>
-
-Cast bytes as common data types (longs, shorts, date fields, etc). Best when used with the [--length](#length) and/or [--offset](#offset) options.
-
-Use the [--include](#include) option to specify the desired data type.
-
-Useful for identifying common firmware header values, such as date and size fields:
-
-```bash
-$ binwalk -C --length=64 --include='little endian date' firmware.bin | grep '201'
-
-DECIMAL       HEX             DESCRIPTION
--------------------------------------------------------------------------------------------------------------------
-8             0x8             Little Endian Date: Mon Jul 27 05:57:44 2015
-10            0xA             Little Endian Date: Mon Dec 9 18:43:50 2013
-18            0x12            Little Endian Date: Wed Feb 2 12:48:25 2011
-26            0x1A            Little Endian Date: Sat Jul 14 04:40:25 2012
-33            0x21            Little Endian Date: Mon Nov 6 19:36:16 2017
-```
-***
-
 <a name="magic"></a>
 ### -m, --magic=&lt;file&gt;
 
@@ -100,6 +78,31 @@ DECIMAL         HEX             DESCRIPTION
 636             0x27C           Foobar
 ```
 ***
+
+<a name="dumb"></a>
+### -b, --dumb
+
+Disables "smart" signature matching.
+
+Useful when smart signature keywords in false positive signatures cause other valid signatures to be missed (e.g., via the jump-to-offset keyword):
+
+```bash
+$ binwalk -b firmware.bin
+```
+***
+
+<a name="invalid"></a>
+### -I, --invalid
+
+Displays all results, even those marked as invalid.
+
+Useful if you think that binwalk is treating a valid file as invalid, but can produce a lot of garbage output:
+
+```bash
+$ binwalk -I firmware.bin
+```
+***
+
 
 <a name="exclude"></a>
 ### -x, --exclude=&lt;filter&gt;
@@ -126,30 +129,6 @@ Useful when searching only for specific signatures or types of signatures:
 
 ```bash
 $ binwalk -y 'filesystem' firmware.bin # only search for filesystem signatures
-```
-***
-
-<a name="invalid"></a>
-### -I, --invalid
-
-Displays all results, even those marked as invalid.
-
-Useful if you think that binwalk is treating a valid file as invalid, but can produce a lot of garbage output:
-
-```bash
-$ binwalk -I firmware.bin
-```
-***
-
-<a name="dumb"></a>
-### -b, --dumb
-
-Disables "smart" signature matching.
-
-Useful when smart signature keywords in false positive signatures cause other valid signatures to be missed (e.g., via the jump-to-offset keyword):
-
-```bash
-$ binwalk -b firmware.bin
 ```
 ***
 
@@ -180,43 +159,12 @@ DECIMAL         HEX             ENTROPY ANALYSIS
 ```
 ***
 
-<a name="heuristic">
-### -H, --heuristic
-
-Performs a [heuristic analysis](http://www.devttys0.com/2013/06/encryption-vs-compression-part-2/") of data entropy in an attempt to classify high-entropy blocks of data as either compressed or encrypted.
-
-This option implies [--entropy](#entropy)</a>.
-
-Useful for generically classifying unknown blocks of high-entropy data:
-
-```bash
-$ binwalk -H firmware.bin
-
-DECIMAL   	HEX       	HEURISTIC ANALYSIS
--------------------------------------------------------------------------------------------------------------------
-0         	0x0       	Moderate entropy data, best guess: compressed, size: 1282048, 3 low entropy blocks
-1311744   	0x140400  	Moderate entropy data, best guess: compressed, size: 3261440, 2 low entropy blocks
-```
-***
-
-<a name="trigger">
-### -a, --trigger
-
-Set the entropy trigger level. This controls the threshold at which entropy is considered "high"; only high entropy data is analyzed during a [--heuristic](#heuristic)scan.
-
-Valid values are between 0,0 and 1.0, inclusive.
-
-```bash
-$ binwalk -H --trigger=0.8 firmware.bin
-```
-***
-
 <a name="block">
 ### -K, --block=&lt;int&gt;
 
 Sets the block size, in bytes, used during analysis.
 
-When used with [--entropy](#entropy) or [--heuristic](#heuristic), this determines the size of each block analyzed during entropy analysis.
+When used with [--entropy](#entropy), this determines the size of each block analyzed during entropy analysis.
 
 When used with [--hexdump](#hexdump), this sets the number of bytes displayed per line in the hex output.
 
@@ -314,50 +262,6 @@ Useful when diffing many files that don't all fit on the screen:
 
 ```bash
 $ binwalk -W --terse firmware1.bin firmware2.bin firmware3.bin
-```
-***
-
-<a name="3D">
-### -3, --3D
-
-Generates a 3D visualization of a file or files by treating every 3 characters as an x-y-z coordinate in a three dimensional plane.
-
-Useful for identifying data patterns of various file and data types:
-
-```bash
-$ binwalk --3D firmware.bin
-```
-***
-
-<a name="2D">
-### -2, --2D
-
-The same as [--3D](#3D), except data points are only plotted on the faces of the three dimensional plane.
-
-```bash
-$ binwalk --2D firmware.bin
-```
-***
-
-<a name="points">
-### -Z, --points=&lt;int&gt;
-
-Manually sets the maximum number of data points displayed in the [--3D](#3D) or [--2D](#2D) plots (by default this is auto-calculated).
-
-Useful when the auto-calculated number of points is too great or too little for creating recognizable patterns:
-
-```bash
-$ binwalk -3 --points=15000 firmware.bin
-```
-***
-
-<a name="grids">
-### -V, --grids
-
-Display grid lines for the three dimensional axis when generating [--3D](#3D) or [--2D](#2D) plots:
-
-```bash
-$ binwalk -3 --grids firmware.bin
 ```
 ***
 
@@ -459,111 +363,41 @@ $ binwalk -e --carve firmware.bin
 ```
 ***
 
-<a name="fuzzy">
-### -F, --fuzzy
-
-Compares files and directory contents using fuzzy hash matching.
-
-An arbitrary number of files/directories may be specified, with the following rules:
-
-<ul>
-	<li>If only files are specified, the first file will be compared against all other specified files</li>
-	<li>If only directories are specified, the files in the first directory will be compared against the files in all other specified directories</li>
-	<li>If a file and directories are specified, the files in the specified directories will be compared against the specified file (the file must come first on the command line)</li>
-</ul>
-
-Note that file-specific general options such as [--length](#length), [--offset](#offset) and [--swap](#swap) are not applicable when used with this scan.
-
-```bash
-$ binwalk --fuzzy squashfs-root-1/ squashfs-root-2/
-```
-***
-
-<a name="cutoff">
-### -u, --cutoff=&lt;int&gt;
-
-Set the cutoff percentage which determines if two files are a match or not.
-
-Only useful when used with [--diff](#diff) or [--same](#same).
-
-For example, to show all files that are 40% similar or better:
-
-```bash
-$ binwalk -F -s --cutoff=40 squashfs-root-1/ squashfs-root-2/
-```
-***
-
-<a name="strings">
-### -S, --strings
-
-Only compare the strings inside of files, rather than the entire file contents.
-
-Only applicable when used with [--fuzzy](#fuzzy).
-
-```bash
-$ binwalk -F --strings squashfs-root-1/ squashfs-root-2/
-```
-***
-
-<a name="same">
-### -s, --same
-
-Only show files that are the same.
-
-Only applicable when used with [--fuzzy](#fuzzy).
-
-```bash
-$ binwalk -F --same squashfs-root-1/ squashfs-root-2/
-```
-***
-
-<a name="diff">
-### -p, --diff
-
-Only show files that are the different.
-
-Only applicable when used with [--fuzzy](#fuzzy).
-
-```bash
-$ binwalk -F --diff squashfs-root-1/ squashfs-root-2/
-```
-***
-
-<a name="name">
-### -n, --name
-
-Only compare files whose base names are the same.
-
-Only applicable when used with [--fuzzy](#fuzzy).
-
-```bash
-$ binwalk -F --name squashfs-root-1/ squashfs-root-2/
-```
-***
-
-<a name="symlinks">
-### -L, --symlinks
-
-Don't ignore symlinks (ignored by default).
-
-Only applicable when used with [--fuzzy](#fuzzy).
-
-```bash
-$ binwalk -F --symlinks squashfs-root-1/ squashfs-root-2/
-```
-***
-
 <a name="deflate">
 ### -X, --deflate
 
 Identifies probable raw deflate compressed data streams by brute-force.
 
-Useful for recovering data from files with corrupt/modified/missing headers (gzip, zlib, etc).
+Useful for recovering data from files with corrupt/modified/missing headers. May be combined with [--lzma](#lzma).
 
 This scan can be slow, so it is useful to limit the scanned area with [--offset](#offset) and/or [--length](#length):
 
 ```bash
 $ binwalk --deflate -o 0x100 -l 10000 firmware.bin
+```
+***
+
+<a name="lzma">
+### -Z, --lzma
+
+Identifies probable raw LZMA compressed data streams by brute-force.
+
+Useful for recovering data from files with corrupt/modified/missing headers. May be combined with [--deflate](#deflate).
+
+Due to the various number of LZMA compression options this scan can be very slow, so it is useful to limit the scanned area with [--offset](#offset) and/or [--length](#length):
+
+```bash
+$ binwalk --lzma -o 0x100 -l 10000 firmware.bin
+```
+***
+
+<a name="stop">
+### -S, --stop
+
+When used with the [--lzma](#lzma) and/or [--deflate](#deflate) options, this will stop the scan after the first result is displayed:
+
+```bash
+$ binwalk --stop -Z firmware.bin
 ```
 ***
 
