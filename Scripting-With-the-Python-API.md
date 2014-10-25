@@ -19,4 +19,4 @@ for module in bw.execute():
                                          result.description))
 ```
 
-This should be enough to get most people started; read the [API documentation](https://github.com/devttys0/binwalk/blob/master/API.md) for more details.
+See the [API documentation](https://github.com/devttys0/binwalk/blob/master/API.md) for more details.
