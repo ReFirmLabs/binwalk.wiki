@@ -44,7 +44,7 @@ The greater than sign `>` at the beginning of a signature line indicates that th
 
 ### Signature Validation
 
-Binwalk allows you to build false positive detection directly into your magic signature by testing for known bad values and printing the text 'invalid' if those tests are matched.
+Binwalk allows you to build false positive detection directly into your magic signature by testing for known bad values and printing the text `invalid` if those tests are matched.
 
 For example, in our fictitious header signature above it would not make sense for the firmware size to be zero or a negative value. We can help filter out false positives by simply printing `invalid` if the size value is less than 1:
 
