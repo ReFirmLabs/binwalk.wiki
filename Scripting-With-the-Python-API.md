@@ -8,7 +8,7 @@ bw = binwalk.Modules('firmware1.bin',
                      'firmware2.bin',
                      signature=True)
 
-# Execute the scan and loop through the results from each executed module
+# Execute the scan and loop through the results from each module
 for module in bw.execute():
 
     print ("%s Results:" % module.name)
