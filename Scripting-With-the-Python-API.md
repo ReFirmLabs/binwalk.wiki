@@ -1,4 +1,4 @@
-### The Binwalk API Described in 12 Lines of Code
+### The Binwalk API Described in 10 Lines of Code
 
 ```python
 import binwalk
