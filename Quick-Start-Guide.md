@@ -9,8 +9,9 @@ $ sudo apt-get install libmagic1 python-lzma
 Install binwalk:
 
 ```bash
+$ sudo apt-get install build-essential autoconf git
 $ git clone https://github.com/devttys0/binwalk
-$ (cd binwalk && autoreconf && make && sudo make install)
+$ (cd binwalk && autoreconf && ./configure && make && sudo make install)
 ```
 
 Install optional run-time dependencies:
