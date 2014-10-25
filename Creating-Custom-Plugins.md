@@ -66,20 +66,12 @@ Each plugin will be instantiated once per module, thus you should indicate which
     <td>Calculates input file entropy and generates entropy graphs</td>
 </tr>
 <tr>
-    <td>HeuristicCompressionAnalyzer</td>
-    <td>Performs heuristic analysis of possible compressed/encrypted data</td>
+    <td>Disasm</td>
+    <td>Analyzes files for executable code using the Capstone disassembler engine</td>
 </tr>
 <tr>
     <td>RawCompression</td>
     <td>Identifies raw compression streams in the input files</td>
-</tr>
-<tr>
-    <td>HashMatch</td>
-    <td>Performs fuzzy hash matching against the input files/directories</td>
-</tr>
-<tr>
-    <td>Plotter</td>
-    <td>Plots input files in a three dimensional space</td>
 </tr>
 <tr>
     <td>Extractor</td>
