@@ -3,7 +3,7 @@
 ```python
 import binwalk
 
-# Equivalent to: '$ binwalk --signature firmware1.bin firmware2.bin'
+# Equivalent to: 'binwalk --signature firmware1.bin firmware2.bin'
 bw = binwalk.Modules('firmware1.bin',
                      'firmware2.bin',
                      signature=True)
