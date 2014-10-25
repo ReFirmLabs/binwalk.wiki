@@ -1,12 +1,44 @@
 ### Installation
 
-The quickest way for most users to get binwalk up and running with all supported features is:
+Install required run-time dependencies:
 
 ```bash
-$ ./deps.sh
-$ ./configure
-$ make
-$ sudo make install
+$ sudo apt-get install libmagic1 python-lzma
+```
+
+Install binwalk:
+
+```bash
+$ git clone https://github.com/devttys0/binwalk
+$ (cd binwalk && autoreconf && make && sudo make install)
+```
+
+Install optional run-time dependencies:
+
+```bash
+# Graphing modules, for plotting entropy graphs
+$ sudo apt-get install libqt4-opengl python-opengl python-qt4 python-qt4-gl python-numpy python-scipy python-pip
+$ sudo pip install pyqtgraph
+```
+
+```bash
+# The capstone disassembler engine, for disassembly-based code signatures
+$ wget http://www.capstone-engine.org/download/2.1.2/capstone-2.1.2.tgz
+$ tar -zxvf capstone-2.1.2.tgz
+$ (cd capstone-2.1.2 && ./make.sh && sudo make install)
+$ (cd capstone-2.1.2/bindings/python && sudo python ./setup.py install)
+```
+
+```bash
+# Extraction utilities, for automated file extraction and decompression
+$ sudo apt-get install mtd-utils zlib1g-dev liblzma-dev ncompress gzip bzip2 tar arj lhasa p7zip p7zip-full cabextract openjdk-6-jdk cramfsprogs cramfsswap squashfs-tools
+```
+
+```bash
+# Sasquatch SquashFS extraction tool, for extracting non-standard SquashFS file systems
+$ sudo apt-get install zlib1g-dev liblzma-dev liblzo2-dev
+$ git clone https://github.com/devttys0/sasquatch
+$ (cd sasquatch && make && sudo make install)
 ```
 
 See the [INSTALL](https://github.com/devttys0/binwalk/blob/master/INSTALL.md) documentation for more details.
@@ -15,7 +47,7 @@ See the [INSTALL](https://github.com/devttys0/binwalk/blob/master/INSTALL.md) do
 
 The primary - and by far the most popular - feature of binwalk is its signature scanning. 
 
-Binwalk can scan a firmware image for many different embedded file types and file systems; just tell binwalk which file(s) it needs to scan:
+Binwalk can scan a firmware image for many different embedded file types and file systems; just give it a list of files to scan:
 
 ```bash
 $ binwalk firmware.bin
@@ -31,19 +63,19 @@ DECIMAL   	HEX       	DESCRIPTION
 
 ### File Extraction
 
-You can tell binwalk to extract any files that it finds in the firmware image with the -e option:
+You can tell binwalk to extract any files that it finds in the firmware image with the `-e` option:
 
 ```bash
 $ binwalk -e firmware.bin
 ```
 
-Binwalk will even recursively scan files as it extracts them if you also specify the -M option:
+Binwalk will even recursively scan files as it extracts them if you also specify the `-M` option:
 
 ```bash
 $ binwalk -Me firmware.bin
 ```
 
-And if the -r option is specified, any file signatures that couldn't be extracted - or that resulted in 0-size files - will be automatically deleted:
+And if the `-r` option is specified, any file signatures that couldn't be extracted - or that resulted in 0-size files - will be automatically deleted:
 
 ```bash
 $ binwalk -Mre firmware.bin
