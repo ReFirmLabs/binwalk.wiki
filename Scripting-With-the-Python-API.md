@@ -4,12 +4,10 @@
 import binwalk
 
 # Equivalent to: 'binwalk --signature firmware1.bin firmware2.bin'
-bw = binwalk.Modules('firmware1.bin',
-                     'firmware2.bin',
-                     signature=True)
-
 # Execute the scan and loop through the results from each module
-for module in bw.execute():
+for module in binwalk.scan('firmware1.bin',
+                           'firmware2.bin',
+                           signature=True)):
 
     print ("%s Results:" % module.name)
 
