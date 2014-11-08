@@ -7,7 +7,7 @@ import binwalk
 # Execute the scan and loop through the results from each module
 for module in binwalk.scan('firmware1.bin',
                            'firmware2.bin',
-                           signature=True)):
+                           signature=True):
 
     print ("%s Results:" % module.name)
 
