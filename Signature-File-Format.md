@@ -1,0 +1,88 @@
+Binwalk's signature file format is based on the [libmagic file format](http://linux.die.net/man/5/magic) and is mostly compatible with signatures created for the UNIX file utility. This makes creating, customizing and sharing signatures very easy.
+
+To understand the basic format of a signature, let's create a new signature for a fictitious firmware header. The header structure is:
+
+```c
+struct header
+{
+   char magic[4];        //Magic bytes are: 'SIG0'
+   char description[12];
+   int32_t header_size;
+   int32_t image_size;
+   int32_t creation_date;
+};
+```
+
+The resulting magic signature for this header format looks like:
+
+```
+0    string    SIG0     SIG0 firmware header,
+>4   string    x        description: "%s",
+>16  lelong    x        header size: %d,
+>20  lelong    x        size: %d,
+>24  ledate    x        date: %s
+```
+
+There are four columns for each line:
+
+* The first column is the data offset.
+* The second column is the data type.
+* The third column is the expected data (`x` is a wildcard matching anything).
+* The fourth column is the optional text and data formatting to display.
+
+The first line of any signature contains the actual "magic bytes" which uniquely identify that signature (the string `SIG0` in the above example).
+
+The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature:
+
+```
+0    string    SIG0     SIG0 firmware header,
+>4   byte      !0
+>>4  string    x        description: "%s", # Only process this line if the byte at offset 4 is not 0
+>16  lelong    x        header size: %d,
+>20  lelong    x        size: %d,
+>24  ledate    x        date: %s
+```
+
+### Tagging Metadata
+
+Binwalk supports the use of special "tags" which give signatures additional control over the scan process.
+
+All tags are enclosed in braces `{}`. Tag keywords which require arguments should be followed by a colon `:` and the required argument. Tag arguments can be hardcoded values (e.g., `{size:14}`), or format strings (e.g., `{size:%d}`).
+
+Currently supported tags are:
+
+| Keyword | Argument Type | Description |
+|---------|---------------|-------------|
+| invalid | N/A | Marks a signature as invalid |
+| name | str | Specifies the name of the file (used during extraction) |
+| size | int | Specifies the size of the file (used during extraction) |
+| jump | int | Tells binwalk to jump to the specified offset and resume scanning |
+| strlen | int | Specifies the size of a string (used with `string`) |
+| string | N/A | Truncates any strings on the current line to `strlen` bytes |
+| adjust | int | Adjust the reported signature offset by n number of bytes |
+
+For example, our fictitious firmware signature contains a header size field which specifies the size of the header. It generally wouldn't make sense to scan for additional files in the header, so we can tell binwalk to skip to the end of the header and continue the scan from there:
+
+```
+0    string    SIG0     SIG0 firmware header,
+>4   string    x        description: "%s",
+>16  lelong    x        header size: %d,
+>20  lelong    x        size: %d,
+>24  ledate    x        date: %s
+>16  lelong    x        {jump:%d}
+```
+
+Further, we can build false positive detection directly into the magic signature through the use of the `invalid` tag.
+
+For example, in our fictitious header signature it would not make sense for the firmware size to be zero or a negative value. We can automatically filter out false positives by specifying the `invalid` keyword if the size value is less than 1:
+
+```
+0    string    SIG0     SIG0 firmware header,
+>4   string    x        description: "%s",
+>16  lelong    x        header size: %d,
+>16  lelong    x        {jump:%d}
+>20  lelong    <1       {invalid}
+>20  lelong    x        size: %d,
+>24  ledate    x        date: %s
+```
+
