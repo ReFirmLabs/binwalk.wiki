@@ -21,7 +21,8 @@ struct header
 
 The resulting magic signature for this header format looks like:
 
-```
+```bash
+# SIG0 firmware signature
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
@@ -38,7 +39,49 @@ There are four columns for each line:
 
 The first line of any signature contains the actual "magic bytes" which uniquely identify that signature (the string `SIG0` in the above example).
 
-The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature.
+All comments begin with the pound sign `#`.
+
+### Supported Data Types
+
+Binwalk signature files support the following data types:
+
+| Data Type | Description |
+|-----------|-------------|
+| byte | 1-byte (8-bit) integer |
+| short | 2-byte integer |
+| long | 4-byte integer |
+| quad | 8-byte integer |
+| string | Arbitrary sequence of bytes |
+
+All integer data types (`byte`, `short`, `long`, `quad`) support the following endianess prefixes:
+
+| Prefix | Example | Description |
+|--------|---------|-------------|
+| be | belong | Big endian |
+| le | lelong | Little endian |
+
+If no endianess prefix is provided, big endian is assumed. Best practice dictates that the endianess should be explicitly specified.
+
+All integer data types (`byte`, `short`, `long`, `quad`) also support the following signedness prefixes:
+
+| Prefix | Example | Description |
+|--------|---------|-------------|
+| u | ubelong | Unsigned |
+
+If no signedness prefix is specified, the value is treated as signed.
+
+### Conditional Signature Lines
+The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature:
+
+```bash
+# SIG0 firmware signature
+0    string    SIG0     SIG0 firmware header,
+>4   byte      !0
+>>4  string    x        description: "%s", # This line is only processed if the byte at offset 4 is not 0
+>16  lelong    x        header size: %d,
+>20  lelong    x        size: %d,
+>24  ledate    x        date: %s
+```
 
 ### Tagging Metadata
 
@@ -60,7 +103,8 @@ Currently supported tags are:
 
 For example, our fictitious firmware signature contains a header size field which specifies the size of the header. It generally wouldn't make sense to scan for additional files in the header, so we can tell binwalk to skip to the end of the header and continue the scan from there:
 
-```
+```bash
+# SIG0 firmware signature
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
@@ -74,6 +118,7 @@ Further, we can build false positive detection directly into the magic signature
 For example, in our fictitious header signature it would not make sense for the firmware size to be zero or a negative value. We can automatically filter out false positives by specifying the `invalid` keyword if the size value is less than 1:
 
 ```
+# SIG0 firmware signature
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
