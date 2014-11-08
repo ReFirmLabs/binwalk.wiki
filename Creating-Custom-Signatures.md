@@ -49,6 +49,7 @@ All tags are enclosed in braces `{}`. Tag keywords which require arguments shoul
 Currently supported tags are:
 
 | Keyword | Argument Type | Description |
+|---------|---------------|-------------|
 | invalid | N/A | Marks a signature as invalid |
 | name | str | Specifies the name of the file (used during extraction) |
 | size | int | Specifies the size of the file (used during extraction) |
