@@ -4,7 +4,7 @@ Custom signatures can be added to binwalk either through a custom signature file
 
 ### Creating a Simple Signature
 
-Binwalk uses the [magic file format](http://linux.die.net/man/5/magic) and is mostly compatible with those created for the UNIX file utility. This makes creating, customizing and sharing signatures very easy.
+Binwalk's signature file format is based on the [libmagic file format](http://linux.die.net/man/5/magic) and is mostly compatible with signatures created for the UNIX file utility. This makes creating, customizing and sharing signatures very easy.
 
 To understand the basic format of a signature, let's create a new signature for a fictitious firmware header. The header structure is:
 
@@ -33,69 +33,52 @@ There are four columns for each line:
 
 * The first column is the data offset.
 * The second column is the data type.
-* The third column is the expected data (`x` if you want the data to be interpreted for display).
-* The fourth column is the text and optional data formatting to display.
+* The third column is the expected data (`x` is a wildcard matching anything).
+* The fourth column is the optional text and data formatting to display.
 
-The first line of any signature contains the actual "magic bytes" which uniquely identify that signature.
+The first line of any signature contains the actual "magic bytes" which uniquely identify that signature (the string `SIG0` in the above example).
 
-The greater than sign `>` at the beginning of a signature line indicates that that line should only be processed if the first line has been matched.
+The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature.
 
-**WARNING:** Note the use of double quotes around the description string pulled from the header. **It is strongly recommended that any text from the target file be wrapped in double quotes** to avoid unintended keyword interpretation. For example, if the signature description was not wrapped in double quotes and also happened to contain the text `invalid`, then the result would be considered invalid by binwalk and by default would not be displayed (see the Signature Validation section below).
+### Tagging Metadata
 
-### Signature Validation
+Binwalk supports the use of special "tags" which give signatures additional control over the scan process.
 
-Binwalk allows you to build false positive detection directly into your magic signature by testing for known bad values and printing the text `invalid` if those tests are matched.
+All tags are enclosed in braces `{}`. Tag keywords which require arguments should be followed by a colon `:` and the required argument. Tag arguments can be hardcoded values (e.g., `{size:14}`), or format strings (e.g., `{size:%d}`).
 
-For example, in our fictitious header signature above it would not make sense for the firmware size to be zero or a negative value. We can help filter out false positives by simply printing `invalid` if the size value is less than 1:
+Currently supported tags are:
 
-```
-0    string    SIG0     SIG0 firmware header,
->4   string    x        description: "%s",
->16  lelong    x        header size: %d,
->20  lelong    <1       invalid
->20  lelong    x        size: %d,
->24  ledate    x        date: %s
-```
+| Keyword | Argument Type | Description |
+| invalid | N/A | Marks a signature as invalid |
+| name | str | Specifies the name of the file (used during extraction) |
+| size | int | Specifies the size of the file (used during extraction) |
+| jump | int | Tells binwalk to jump to the specified offset and resume scanning |
+| strlen | int | Specifies the size of a string (used with `string`) |
+| string | N/A | Truncates any strings on the current line to `strlen` bytes |
+| adjust | int | Adjust the reported signature offset by n number of bytes |
 
-### Special Keywords
-
-Binwalk supports several optional keywords which give signatures additional control over the scan process. The most commonly used are:
-
-* file-name
-* file-size
-* jump-to-offset
-* offset-adjust
-
-The `file-name` keyword specifies the original name of the target file. The argument given for this keyword is used as the name of the file to be extracted if extraction is enabled.
-
-The `file-size` keyword specifies the size of the file. The argument given for this keyword is used to determine the size of the file to be extracted if extraction is enabled.
-
-The argument given for the `jump-to-offset` keyword allows a signature to specify an offset at which binwalk should continue scanning, relative to its current position in the target file.
-
-The `offset-adjust` keyword instructs binwalk to adjust the reported offset at which the signature was found. The keyword argument may be a positive or negative number of bytes, and is most commonly used when a file signature does not start at an offset of 0, as required by binwalk.
-
-All keywords must be enclosed in braces `{}`. Those keywords which require arguments (`file-name`, `file-size`, `jump-to-offset`) should be followed by a colon `:` and the required argument. 
-
-Our fictitious firmware signature for example, contains a header size field which specifies the size of the header. It generally wouldn't make sense to scan for additional files in the header, so we can tell binwalk to skip to the end of the header and continue the scan from there:
+For example, our fictitious firmware signature contains a header size field which specifies the size of the header. It generally wouldn't make sense to scan for additional files in the header, so we can tell binwalk to skip to the end of the header and continue the scan from there:
 
 ```
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
->20  lelong    <1       invalid
 >20  lelong    x        size: %d,
 >24  ledate    x        date: %s
->16  lelong    x        {jump-to-offset:%d}
+>16  lelong    x        {jump:%d}
 ```
 
-If our signature string ("SIG0") was not located at the very beginning of the firmware header, but actually started 12 bytes into the header, we could use the `offset-adjust` keyword to adjust the reported location back by 12 bytes:
+Further, we can build false positive detection directly into the magic signature through the use of the `invalid` tag.
 
-```bash
-0    string    SIG0     SIG0 firmware header,{offset-adjust:-12}
+For example, in our fictitious header signature it would not make sense for the firmware size to be zero or a negative value. We can automatically filter out false positives by specifying the `invalid` keyword if the size value is less than 1:
+
+```
+0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
->20  lelong    <1       invalid
+>16  lelong    x        {jump:%d}
+>20  lelong    <1       {invalid}
 >20  lelong    x        size: %d,
 >24  ledate    x        date: %s
->16  lelong    x        {jump-to-offset:%d}
 ```
+
