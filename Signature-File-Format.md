@@ -1,3 +1,5 @@
+### The Basics
+
 Binwalk's signature file format is based on the [libmagic file format](http://linux.die.net/man/5/magic) and is mostly compatible with signatures created for the UNIX file utility. This makes creating, customizing and sharing signatures very easy.
 
 To understand the basic format of a signature, let's create a new signature for a fictitious firmware header. The header structure is:
@@ -32,16 +34,59 @@ There are four columns for each line:
 
 The first line of any signature contains the actual "magic bytes" which uniquely identify that signature (the string `SIG0` in the above example).
 
+Note the use of the indent level character (`>`) on all except the first line.
+
+All comments begin with the pound sign `#`.
+
+### Supported Data Types
+
+Binwalk signature files support the following data types:
+
+| Data Type | Description |
+|-----------|-------------|
+| byte | 1-byte (8-bit) integer |
+| short | 2-byte integer |
+| long | 4-byte integer |
+| quad | 8-byte integer |
+| date | 4-byte UNIX date field |
+| string | Arbitrary sequence of bytes |
+
+All integer data types (`byte`, `short`, `long`, `quad`, `date`) support the following endianess prefixes:
+
+| Prefix | Example | Description |
+|--------|---------|-------------|
+| be | belong | Big endian |
+| le | lelong | Little endian |
+
+If no endianess prefix is provided, big endian is assumed. Best practice dictates that the endianess should be explicitly specified.
+
+All integer data types (`byte`, `short`, `long`, `quad`) also support the following signedness prefixes:
+
+| Prefix | Example | Description |
+|--------|---------|-------------|
+| u | ubelong | Unsigned |
+
+If no signedness prefix is specified, the value is treated as signed.
+
+### Comparison Operators
+
+### Conditional Statements
+
 The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature:
 
-```
+```bash
+# SIG0 firmware signature
 0    string    SIG0     SIG0 firmware header,
 >4   byte      !0
->>4  string    x        description: "%s", # Only process this line if the byte at offset 4 is not 0
+>>4  string    x        description: "%s", # This line is only processed if the byte at offset 4 is not 0
 >16  lelong    x        header size: %d,
 >20  lelong    x        size: %d,
 >24  ledate    x        date: %s
 ```
+
+### Arithmetic Operators
+
+### Indirect Offsets
 
 ### Tagging Metadata
 
