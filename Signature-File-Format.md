@@ -136,7 +136,33 @@ A simple practical example of this is the `BSD 2.x filesystem`, which specifies 
 
 ### Indirect Offsets
 
-For file types with variable size fields, values inside the file itself may be used as the offset value.
+For file types with variable size fields, values inside the file itself may be used to specify the offset:
+
+| Syntax | Description |
+|--------|-------------|
+| (4.l) | The offset is a little-endian long value, located 4 bytes into the file |
+| (4.L) | The offset is a big-endian long value, located 4 bytes into the file |
+| (4.s) | The offset is a little-endian short value, located 4 bytes into the file |
+| (4.S) | The offset is a big-endian short value, located 4 bytes into the file |
+| (4.b) | The offset is a single byte value, located 4 bytes into the file |
+| (4.B) | The offset is a single byte value, located 4 bytes into the file |
+
+A simple practical example are Microsoft PE files, which contain a 4-byte little-endian pointer to the PE header at offset `60`:
+
+```bash
+0          string    MZ    Microsoft
+>(60.l)    string    PE    portable executable # The PE header starts with "PE"
+>(60.l)    string    !PE   MS-DOS executable   # If no PE header, it must be MS-DOS
+```
+
+Arithmetic operators can also be applied to indirect offsets:
+
+```bash
+0          string    MZ    Microsoft
+>(60.l)    string    PE    portable executable
+>(60.l)    string    !PE   MS-DOS executable
+>(60.l+4)  lelong    x     0x%X # Print out the four byte value at PE header + 4
+```
 
 ### Tagging Metadata
 
@@ -156,28 +182,28 @@ Currently supported tags are:
 | string | N/A | Truncates any strings on the current line to `strlen` bytes |
 | adjust | int | Adjust the reported signature offset by n number of bytes |
 
-For example, our fictitious firmware signature contains a header size field which specifies the size of the header. It generally wouldn't make sense to scan for additional files in the header, so we can tell binwalk to skip to the end of the header and continue the scan from there:
+The most common tag is `invalid`, which can be used to build false positive detection directly into any magic signature:
 
 ```
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
->20  lelong    x        size: %d,
->24  ledate    x        date: %s
->16  lelong    x        {jump:%d}
-```
-
-Further, we can build false positive detection directly into the magic signature through the use of the `invalid` tag.
-
-For example, in our fictitious header signature it would not make sense for the firmware size to be zero or a negative value. We can automatically filter out false positives by specifying the `invalid` keyword if the size value is less than 1:
-
-```
-0    string    SIG0     SIG0 firmware header,
->4   string    x        description: "%s",
->16  lelong    x        header size: %d,
->16  lelong    x        {jump:%d}
->20  lelong    <1       {invalid}
+>20  lelong    <1       {invalid} # Firmware size shouldn't be 0 bytes or less
 >20  lelong    x        size: %d,
 >24  ledate    x        date: %s
 ```
+
+All other tags are ignored if an invalid tag is encountered while applying a signature to a block of data.
+
+Most tags, such as `invalid`, are fairly straight forward in use, with the exception of `strlen` and `string`. These are used when the length of a not-NULL-terminated string is stored separately from the string itself.
+
+A simple practical example are ZIP file headers:
+
+```bash
+>0      string      PK              ZIP file,
+>26     leshort     x               {strlen:%d} # The strlen tag must come before the string tag
+>30     string      x               name: {string}%s # Only strlen bytes of this string will be printed
+```
+
+
 
