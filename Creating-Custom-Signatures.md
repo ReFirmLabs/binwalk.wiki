@@ -57,4 +57,4 @@ Each signature is responsible for providing false positive detection via the `in
 
 ### Advanced Signatures
 
-Binwalk supports most advanced [libmagic](http://linux.die.net/man/5/magic) features, as well as some custom features of its own. See the [Signature File Format](https://github.com/devttys0/binwalk/wiki/Signature-File-Format) page for more details. 
+Binwalk supports most libmagic signature features, as well as some custom features of its own. See the [Signature File Format](https://github.com/devttys0/binwalk/wiki/Signature-File-Format) page for more details. 
