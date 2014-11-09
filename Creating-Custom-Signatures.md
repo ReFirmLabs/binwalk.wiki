@@ -41,90 +41,20 @@ The first line of any signature contains the actual "magic bytes" which uniquely
 
 All comments begin with the pound sign `#`.
 
-### Supported Data Types
+### False Positive Detection
 
-Binwalk signature files support the following data types:
-
-| Data Type | Description |
-|-----------|-------------|
-| byte | 1-byte (8-bit) integer |
-| short | 2-byte integer |
-| long | 4-byte integer |
-| quad | 8-byte integer |
-| string | Arbitrary sequence of bytes |
-
-All integer data types (`byte`, `short`, `long`, `quad`) support the following endianess prefixes:
-
-| Prefix | Example | Description |
-|--------|---------|-------------|
-| be | belong | Big endian |
-| le | lelong | Little endian |
-
-If no endianess prefix is provided, big endian is assumed. Best practice dictates that the endianess should be explicitly specified.
-
-All integer data types (`byte`, `short`, `long`, `quad`) also support the following signedness prefixes:
-
-| Prefix | Example | Description |
-|--------|---------|-------------|
-| u | ubelong | Unsigned |
-
-If no signedness prefix is specified, the value is treated as signed.
-
-### Conditional Signature Lines
-The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature:
-
-```bash
-# SIG0 firmware signature
-0    string    SIG0     SIG0 firmware header,
->4   byte      !0
->>4  string    x        description: "%s", # This line is only processed if the byte at offset 4 is not 0
->16  lelong    x        header size: %d,
->20  lelong    x        size: %d,
->24  ledate    x        date: %s
-```
-
-### Tagging Metadata
-
-Binwalk supports the use of special "tags" which give signatures additional control over the scan process.
-
-All tags are enclosed in braces `{}`. Tag keywords which require arguments should be followed by a colon `:` and the required argument. Tag arguments can be hardcoded values (e.g., `{size:14}`), or format strings (e.g., `{size:%d}`).
-
-Currently supported tags are:
-
-| Keyword | Argument Type | Description |
-|---------|---------------|-------------|
-| invalid | N/A | Marks a signature as invalid |
-| name | str | Specifies the name of the file (used during extraction) |
-| size | int | Specifies the size of the file (used during extraction) |
-| jump | int | Tells binwalk to jump to the specified offset and resume scanning |
-| strlen | int | Specifies the size of a string (used with `string`) |
-| string | N/A | Truncates any strings on the current line to `strlen` bytes |
-| adjust | int | Adjust the reported signature offset by n number of bytes |
-
-For example, our fictitious firmware signature contains a header size field which specifies the size of the header. It generally wouldn't make sense to scan for additional files in the header, so we can tell binwalk to skip to the end of the header and continue the scan from there:
+Each signature is responsible for providing false positive detection via the `invalid` tag. For example, it wouldn't make sense for our fictitious firmware header to have a size of less than 1 byte, so if this is the case we can mark the signature result as invalid:
 
 ```bash
 # SIG0 firmware signature
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
->20  lelong    x        size: %d,
->24  ledate    x        date: %s
->16  lelong    x        {jump:%d}
-```
-
-Further, we can build false positive detection directly into the magic signature through the use of the `invalid` tag.
-
-For example, in our fictitious header signature it would not make sense for the firmware size to be zero or a negative value. We can automatically filter out false positives by specifying the `invalid` keyword if the size value is less than 1:
-
-```
-# SIG0 firmware signature
-0    string    SIG0     SIG0 firmware header,
->4   string    x        description: "%s",
->16  lelong    x        header size: %d,
->16  lelong    x        {jump:%d}
 >20  lelong    <1       {invalid}
 >20  lelong    x        size: %d,
 >24  ledate    x        date: %s
 ```
 
+### Advanced Signatures
+
+Binwalk supports most advanced [libmagic](http://linux.die.net/man/5/magic) features, as well as some custom features of its own. See the [Signature File Format](https://github.com/devttys0/binwalk/wiki/Signature-File-Format) page for more details. 
