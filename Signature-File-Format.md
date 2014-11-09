@@ -184,7 +184,7 @@ Currently supported tags are:
 
 The most common tag is `invalid`, which can be used to build false positive detection directly into any magic signature:
 
-```
+```bash
 0    string    SIG0     SIG0 firmware header,
 >4   string    x        description: "%s",
 >16  lelong    x        header size: %d,
