@@ -25,6 +25,8 @@ The resulting magic signature for this header format looks like:
 >24  ledate    x        date: %s
 ```
 
+Most practical signatures are not much more complex than this.
+
 There are four columns for each line:
 
 * The first column is the data offset.
@@ -79,7 +81,6 @@ The following comparison operators are supported when evaluating the condition f
 | < | <0x1234 | True if the value from the file is less than the specified value |
 | > | >0x1234 | True if the value from the file is greater than the specified value |
 | & | &0x1234 | True if the value from the file is not zero when ANDed with the specified value |
-| | | |0x1234 | True if the value from the file is not zero when ORed with the specified value |
 | ^ | ^0x1234 | True if the value from the file is not zero when XORed with the specified value |
 
 If no condition is specified, `=` is assumed:
@@ -108,6 +109,30 @@ The greater than sign `>` at the beginning of a signature line indicates that li
 ```
 
 ### Arithmetic Operators
+
+Various arithmetic expressions can be applied to both the offset or data type fields:
+
+| Expression | Example | Description |
+|------------|---------|-------------|
+| & | belong&0xFF | Bitwise AND |
+| \| | belong\|0xFF | Bitwise OR |
+| ^ | belong^0xFF | Bitwise XOR |
+| << | belong<<4 | Logical left shift |
+| >> | belong>>4 | Logical right shift |
+| ** | belong**4 | Exponent |
+| + | belong+4 | Addition |
+| - | belong-4 | Subtraction |
+| * | belong*4 | Multiplication |
+| / | belong/4 | Division |
+
+A simple practical example of this is the `BSD 2.x filesystem`, which specifies its size in kilobytes; thus, to display the size in bytes, the size field must be multiplied by `1024` before being displayed:
+
+```bash
+# BSD 2.x file system image; used in RetroBSD for PIC32
+0        string        FS\x3C\x3C       BSD 2.x filesystem,
+>8       lelong        x                size: %d kilobytes,
+>8       lelong*1024   x                size: %d bytes,
+```
 
 ### Indirect Offsets
 
