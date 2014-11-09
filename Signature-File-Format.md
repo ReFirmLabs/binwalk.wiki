@@ -136,6 +136,8 @@ A simple practical example of this is the `BSD 2.x filesystem`, which specifies 
 
 ### Indirect Offsets
 
+For file types with variable size fields, values inside the file itself may be used as the offset value.
+
 ### Tagging Metadata
 
 Binwalk supports the use of special "tags" which give signatures additional control over the scan process.
