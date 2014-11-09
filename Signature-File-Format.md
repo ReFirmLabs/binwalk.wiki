@@ -29,7 +29,7 @@ There are four columns for each line:
 
 * The first column is the data offset.
 * The second column is the data type.
-* The third column is the expected data (`x` is a wildcard matching anything).
+* The third column is the condition field (`x` is a wildcard matching anything).
 * The fourth column is the optional text and data formatting to display.
 
 The first line of any signature contains the actual "magic bytes" which uniquely identify that signature (the string `SIG0` in the above example).
@@ -60,19 +60,42 @@ All integer data types (`byte`, `short`, `long`, `quad`, `date`) support the fol
 
 If no endianess prefix is provided, big endian is assumed. Best practice dictates that the endianess should be explicitly specified.
 
-All integer data types (`byte`, `short`, `long`, `quad`) also support the following signedness prefixes:
+All integer data types (`byte`, `short`, `long`, `quad`, `date`) also support the following signedness prefixes:
 
 | Prefix | Example | Description |
 |--------|---------|-------------|
 | u | ubelong | Unsigned |
 
-If no signedness prefix is specified, the value is treated as signed.
+If no signedness prefix is specified, the value is assumed to be signed.
 
 ### Comparison Operators
 
+The following comparison operators are supported when evaluating the condition field:
+
+| Condition | Example | Description |
+|-----------|---------|-------------|
+| = | =0x1234 | True if the value from the file equals the specified value |
+| ! | !0x1234 | True if the value from the file does not equal the specified value |
+| < | <0x1234 | True if the value from the file is less than the specified value |
+| > | >0x1234 | True if the value from the file is greater than the specified value |
+| & | &0x1234 | True if the value from the file is not zero when ANDed with the specified value |
+| | | |0x1234 | True if the value from the file is not zero when ORed with the specified value |
+| ^ | ^0x1234 | True if the value from the file is not zero when XORed with the specified value |
+
+If no condition is specified, `=` is assumed:
+
+```bash
+# SIG0 firmware signature
+0    string    SIG0     SIG0 firmware header,
+>4   string    x        description: "%s",
+>16  lelong    x        header size: %d,
+>20  lelong    >0       size: %d, # This line is only processed if the value at offset 20 is greater than 0
+>24  ledate    x        date: %s
+```
+
 ### Conditional Statements
 
-The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (i.e., more `>` characters) are only processed if the comparison from the immediately preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature:
+The greater than sign `>` at the beginning of a signature line indicates that line's indentation level. Lines with higher indentation levels (more `>` characters) are only processed if the comparison from the preceding line evaluated to True. This allows the creation of basic conditional `if` statements inside the signature:
 
 ```bash
 # SIG0 firmware signature
