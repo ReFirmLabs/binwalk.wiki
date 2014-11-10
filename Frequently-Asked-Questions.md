@@ -48,4 +48,4 @@ This is true of certain files, such as tarballs, whose signature is located at s
 
 ## Does binwalk work on Windows?
 
-Some users have reported success with running binwalk in [Cygwin](https://www.cygwin.com/), but this is officially untested and unsupported.
+Native Windows support is currently experimental. Some users have reported success with running binwalk in [Cygwin](https://www.cygwin.com/), but this is officially untested and unsupported.
