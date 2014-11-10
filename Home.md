@@ -1,5 +1,6 @@
 ### Installation and Usage
 
+* [Supported Platforms](./Supported-Platforms)
 * [Getting Started](./Quick-Start-Guide)
 * [Binwalk Usage](./Usage)
 
