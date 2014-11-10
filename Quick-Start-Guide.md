@@ -3,24 +3,46 @@
 Install required run-time dependencies:
 
 ```bash
-$ sudo apt-get install libmagic1 python-lzma
+# Required for Python2.7 only
+$ sudo apt-get install python-lzma
+```
+
+Download binwalk:
+
+```bash
+$ wget https://github.com/devttys0/binwalk/archive/master.zip
+$ unzip master.zip
 ```
 
 Install binwalk:
 
 ```bash
-$ sudo apt-get install build-essential autoconf git
-$ git clone https://github.com/devttys0/binwalk
-$ (cd binwalk && autoreconf && ./configure && make && sudo make install)
+# Python2.7
+$(cd binwalk-master && sudo python setup.py install)
 ```
 
-Install optional run-time dependencies:
+```bash
+# Python3.x
+$(cd binwalk-master && sudo python3 setup.py install)
+```
+
+Install optional graphing dependencies:
 
 ```bash
+# Python2.7
 # Graphing modules, for plotting entropy graphs
 $ sudo apt-get install libqt4-opengl python-opengl python-qt4 python-qt4-gl python-numpy python-scipy python-pip
 $ sudo pip install pyqtgraph
 ```
+
+```bash
+# Python3.x
+# Graphing modules, for plotting entropy graphs
+$ sudo apt-get install libqt4-opengl python3-opengl python3-pyqt4 python3-pyqt4.qtopengl python3-numpy python3-scipy python3-pip
+$ sudo pip3 install pyqtgraph
+```
+
+Install optional disassembler dependencies:
 
 ```bash
 # The capstone disassembler engine, for disassembly-based code signatures
@@ -29,6 +51,8 @@ $ tar -zxvf capstone-2.1.2.tgz
 $ (cd capstone-2.1.2 && ./make.sh && sudo make install)
 $ (cd capstone-2.1.2/bindings/python && sudo python ./setup.py install)
 ```
+
+Install optional extraction utilities:
 
 ```bash
 # Extraction utilities, for automated file extraction and decompression
