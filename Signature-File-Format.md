@@ -52,6 +52,7 @@ Binwalk signature files support the following data types:
 | quad | 8-byte integer |
 | date | 4-byte UNIX date field |
 | string | Arbitrary sequence of bytes |
+| regex | A regular expression to be matched |
 
 All integer data types (`byte`, `short`, `long`, `quad`, `date`) support the following endianess prefixes:
 
