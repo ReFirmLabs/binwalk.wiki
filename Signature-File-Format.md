@@ -198,12 +198,13 @@ All other tags are ignored if an invalid tag is encountered while applying a sig
 
 Most tags, such as `invalid`, are fairly straight forward in use, with the exception of `strlen` and `string`. These are used when the length of a not-NULL-terminated string is stored separately from the string itself.
 
-A simple practical example are ZIP file headers:
+A simple practical example are ZIP archive headers, which include the names of the archived files:
 
 ```bash
->0      string      PK              ZIP file,
+>0      string      PK              ZIP archive,
+>26     leshort     x               length of file name: %d bytes,
 >26     leshort     x               {strlen:%d} # The strlen tag must come before the string tag
->30     string      x               name: {string}%s # Only strlen bytes of this string will be printed
+>30     string      x               file name: {string}%s # Only strlen bytes of this string will be printed
 ```
 
 
