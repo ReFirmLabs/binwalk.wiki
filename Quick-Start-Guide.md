@@ -18,12 +18,12 @@ Install binwalk:
 
 ```bash
 # Python2.7
-$(cd binwalk-master && sudo python setup.py install)
+$ (cd binwalk-master && sudo python setup.py install)
 ```
 
 ```bash
 # Python3.x
-$(cd binwalk-master && sudo python3 setup.py install)
+$ (cd binwalk-master && sudo python3 setup.py install)
 ```
 
 Install optional graphing dependencies:
