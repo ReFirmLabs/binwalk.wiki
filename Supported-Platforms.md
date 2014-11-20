@@ -1,5 +1,5 @@
-| Operating System | Support | Ease of Installation |
-|------------------|---------|----------------------|
-| Linux | Excellent | Very easy |
-| OSX | Good | Not as easy |
-| Windows | Experimental | Unknown |
+| Operating System | Core Support | Optional Feature Support | Ease of Installation |
+|------------------|--------------|--------------------------|----------------------|
+| Linux | Excellent | Excellent | Very easy |
+| OSX | Excellent | Good | Very easy |
+| Windows | Experimental | Poor | Unknown |
