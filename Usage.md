@@ -187,13 +187,25 @@ Performs an entropy analysis on the input file(s), prints raw entropy data and g
 
 Entropy analysis can be combined with [--signature](#signature), [--raw](#raw), or [--opcodes](#opcodes) for a better understanding of the target file(s).
 
-Useful for identifying sections of interesting (high entropy) data that a signature scan may have missed:
+Useful for identifying sections of interesting data that a signature scan may have missed:
 
 ```bash
 $ binwalk -E firmware.bin
+DECIMAL       HEXADECIMAL     ENTROPY
+--------------------------------------------------------------------------------
+0             0x0             Rising entropy edge (0.983751)
+1155072       0x11A000        Falling entropy edge (0.000000)
+1181696       0x120800        Rising entropy edge (0.990546)
+3780608       0x39B000        Falling entropy edge (0.000000)
+```
+
+When combined with the [--verbose](#verbose) option, the raw entropy calculated for each data block is printed:
+ 
+```bash
+$ binwalk -E --verbose firmware.bin
 
 DECIMAL         HEX             ENTROPY ANALYSIS
--------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 0               0x0             0.964914
 1024            0x400           0.978591
 2048            0x800           0.973048
@@ -217,16 +229,6 @@ $ binwalk --save -E firmware.bin
 ```
 ***
 
-<a name="nplot">
-### -N, --nplot
-
-Disables graphical entropy plots for the [--entropy](#entropy) scan.
-
-```bash
-$ binwalk --entropy -N firmware.bin
-```
-***
-
 <a name="nlegend">
 ### -Q, --nlegend
 
@@ -237,6 +239,35 @@ $ binwalk --entropy -Q firmware.bin
 ```
 ***
 
+<a name="nplot">
+### -N, --nplot
+
+Disables graphical entropy plots for the [--entropy](#entropy) scan.
+
+```bash
+$ binwalk --entropy -N firmware.bin
+```
+***
+
+<a name="high">
+### -H, --high=&lt;float&gt;
+
+Sets the rising edge entropy trigger level. The specified value should be between 0 and 1:
+
+```bash
+$ binwalk --entropy -H .9 firmware.bin
+```
+***
+
+<a name="low">
+### -L, --low=&lt;float&gt;
+
+Sets the falling edge entropy trigger level. The specified value should be between 0 and 1. 
+
+```bash
+$ binwalk --entropy -L .3 firmware.bin
+```
+***
 <a name="hexdump">
 ### -W, --hexdump
 
