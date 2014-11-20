@@ -252,7 +252,8 @@ $ binwalk --entropy -N firmware.bin
 <a name="high">
 ### -H, --high=&lt;float&gt;
 
-Sets the rising edge entropy trigger level. The specified value should be between 0 and 1:
+Sets the rising edge entropy trigger level. Only valid when used with [--entropy](#entropy).
+The specified value should be between 0 and 1:
 
 ```bash
 $ binwalk --entropy -H .9 firmware.bin
@@ -262,7 +263,8 @@ $ binwalk --entropy -H .9 firmware.bin
 <a name="low">
 ### -L, --low=&lt;float&gt;
 
-Sets the falling edge entropy trigger level. The specified value should be between 0 and 1. 
+Sets the falling edge entropy trigger level. Only valid when used with [--entropy](#entropy).
+The specified value should be between 0 and 1:
 
 ```bash
 $ binwalk --entropy -L .3 firmware.bin
@@ -492,6 +494,17 @@ Sets the starting offset at which to begin analyzing a target file. A negative o
 
 ```bash
 $ binwalk --offset=0x100 firmware.bin
+```
+***
+
+<a name="base">
+### -O, --base=&lt;int&gt;
+
+Sets the base address for all printed offsets.
+This value will be added to the raw file offset of all printed results:
+
+```bash
+$ binwalk --base=0x80001000 firmware.bin
 ```
 ***
 
