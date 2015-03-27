@@ -50,7 +50,7 @@ Install optional extraction utilities:
 
 ```bash
 # Extraction utilities, for automated file extraction and decompression
-$ sudo apt-get install mtd-utils zlib1g-dev liblzma-dev ncompress gzip bzip2 tar arj lhasa p7zip p7zip-full cabextract openjdk-6-jdk cramfsprogs cramfsswap squashfs-tools
+$ sudo apt-get install mtd-utils zlib1g-dev liblzma-dev ncompress gzip bzip2 tar arj lhasa p7zip p7zip-full cabextract cramfsprogs cramfsswap squashfs-tools
 ```
 
 ```bash
@@ -58,6 +58,13 @@ $ sudo apt-get install mtd-utils zlib1g-dev liblzma-dev ncompress gzip bzip2 tar
 $ sudo apt-get install zlib1g-dev liblzma-dev liblzo2-dev
 $ git clone https://github.com/devttys0/sasquatch
 $ (cd sasquatch && make && sudo make install)
+```
+
+```bash
+# Install jefferson to extract JFFS2 file systems
+$ sudo pip install cstruct
+$ git clone https://github.com/sviehb/jefferson
+$ (cd jefferson && sudo python setup.py install)
 ```
 
 ```bash
