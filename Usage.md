@@ -633,7 +633,7 @@ $ binwalk --help
 Only scan files whose names match the given regex string. Particularly useful when combined with <a href="#matryoshka">--matryoshka</a> and <a href="#extract">--extract</a>
 
 ```bash
-$ binwalk -M -e --finclude='\.bin$'
+$ binwalk -M -e --finclude='\.bin$' firmware.bin
 ```
 ***
 
@@ -643,6 +643,6 @@ $ binwalk -M -e --finclude='\.bin$'
 Do not scan files whose names match the given regex string. Particularly useful when combined with <a href="#matryoshka">--matryoshka</a> and <a href="#extract">--extract</a>
 
 ```bash
-$ binwalk -M -e --fexclude='\.pdf$'
+$ binwalk -M -e --fexclude='\.pdf$' firmware_archive.zip
 ```
 ***
