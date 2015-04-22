@@ -626,3 +626,23 @@ Displays binwalk help output:
 $ binwalk --help
 ```
 ***
+
+<a name="finclude"></a>
+### -a, --finclude=&lt;str&gt;
+
+Only scan files whose names match the given regex string. Particularly useful when combined with <a href="#matryoshka">--matryoshka</a> and <a href="#extract">--extract</a>
+
+```bash
+$ binwalk -M -e --finclude='\.bin$'
+```
+***
+
+<a name="fexclude"></a>
+### -a, --fexclude=&lt;str&gt;
+
+Do not scan files whose names match the given regex string. Particularly useful when combined with <a href="#matryoshka">--matryoshka</a> and <a href="#extract">--extract</a>
+
+```bash
+$ binwalk -M -e --fexclude='\.pdf$'
+```
+***
