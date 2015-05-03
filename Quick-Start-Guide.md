@@ -63,6 +63,7 @@ $ (cd sasquatch && make && sudo make install)
 ```bash
 # Install jefferson to extract JFFS2 file systems
 $ sudo pip install cstruct
+$ sudo apt-get install python-lzma
 $ git clone https://github.com/sviehb/jefferson
 $ (cd jefferson && sudo python setup.py install)
 ```
