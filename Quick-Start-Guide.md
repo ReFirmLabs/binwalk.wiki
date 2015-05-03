@@ -14,10 +14,10 @@ $ wget https://github.com/devttys0/binwalk/archive/master.zip
 $ unzip master.zip
 ```
 
-Install binwalk:
+Install binwalk; if you have a previously installed version of binwalk, it is suggested that you uninstall it before upgrading:
 
 ```bash
-$ (cd binwalk-master && sudo python setup.py install)
+$ (cd binwalk-master && sudo python setup.py uninstall && sudo python setup.py install)
 ```
 
 Install optional graphing dependencies:
