@@ -1,3 +1,11 @@
+### Why do I keep getting import errors/warnings?
+
+This most commonly occurs when installing a newer version of binwalk over an older version with an incompatible API (e.g., pre binwalk v2.0). To avoid such issues, first uninstall any existing binwalk installations before installing the latest version:
+
+```bash
+$ sudo python setup.py uninstall
+```
+
 ### How do I plot entropy graphs without an X server?
 
 The [pyqtgraph](http://www.pyqtgraph.org) module that binwalk uses to plot graphs requires an X server; this can be problematic if running binwalk in an automated fashion, particularly on a headless server.
