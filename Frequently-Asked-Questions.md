@@ -1,6 +1,6 @@
 ### Why do I keep getting import errors/warnings?
 
-This most commonly occurs when installing a newer version of binwalk over an older version with an incompatible API (e.g., pre binwalk v2.0). To avoid such issues, first uninstall any existing binwalk installations before installing the latest version:
+This most commonly occurs when installing a newer version of binwalk over an older version with an incompatible API (e.g., pre v2.0). To avoid such issues, first uninstall any existing binwalk installations before installing the latest version:
 
 ```bash
 $ sudo python setup.py uninstall
