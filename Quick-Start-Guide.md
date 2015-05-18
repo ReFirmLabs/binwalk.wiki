@@ -1,12 +1,5 @@
 ### Installation
 
-Install required run-time dependencies:
-
-```bash
-# Required for Python2.7 only
-$ sudo apt-get install python-lzma
-```
-
 Download binwalk:
 
 ```bash
@@ -20,65 +13,13 @@ Install binwalk; if you have a previously installed version of binwalk, it is su
 $ (cd binwalk-master && sudo python setup.py uninstall && sudo python setup.py install)
 ```
 
-Install optional graphing dependencies:
+Debian users can install all optional and suggested extractors/dependencies using the included `deps.sh` script (recommended):
 
 ```bash
-# Python2.7
-# Graphing modules, for plotting entropy graphs
-$ sudo apt-get install libqt4-opengl python-opengl python-qt4 python-qt4-gl python-numpy python-scipy python-pip
-$ sudo pip install pyqtgraph
+$ sudo ./binwalk-master/deps.sh
 ```
 
-```bash
-# Python3.x
-# Graphing modules, for plotting entropy graphs
-$ sudo apt-get install libqt4-opengl python3-opengl python3-pyqt4 python3-pyqt4.qtopengl python3-numpy python3-scipy python3-pip
-$ sudo pip3 install pyqtgraph
-```
-
-Install optional disassembler dependencies:
-
-```bash
-# Python2.7
-$ sudo apt-get install python-pip
-$ sudo pip install capstone
-```
-
-```bash
-# Python3.x
-$ sudo apt-get install python3-pip
-$ sudo pip3 install capstone
-```
-
-Install optional extraction utilities:
-
-```bash
-# Extraction utilities, for automated file extraction and decompression
-$ sudo apt-get install mtd-utils zlib1g-dev liblzma-dev ncompress gzip bzip2 tar arj lhasa p7zip p7zip-full cabextract cramfsprogs cramfsswap squashfs-tools
-```
-
-```bash
-# Sasquatch SquashFS extraction tool, for extracting non-standard SquashFS file systems
-$ sudo apt-get install zlib1g-dev liblzma-dev liblzo2-dev
-$ git clone https://github.com/devttys0/sasquatch
-$ (cd sasquatch && make && sudo make install)
-```
-
-```bash
-# Install jefferson to extract JFFS2 file systems
-$ sudo pip install cstruct
-$ sudo apt-get install python-lzma
-$ git clone https://github.com/sviehb/jefferson
-$ (cd jefferson && sudo python setup.py install)
-```
-
-```bash
-# Install unstuff (closed source) to extract StuffIt archive files
-$ wget -O - http://my.smithmicro.com/downloads/files/stuffit520.611linux-i386.tar.gz | tar -zxv
-$ sudo cp bin/unstuff /usr/local/bin/
-```
-
-See the [INSTALL](https://github.com/devttys0/binwalk/blob/master/INSTALL.md) documentation for more details.
+If you are not a Debian user, or if you wish to install only selected dependencies, see the [INSTALL](https://github.com/devttys0/binwalk/blob/master/INSTALL.md) documentation for more details.
 
 ### Scanning Firmware
 
