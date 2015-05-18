@@ -39,11 +39,15 @@ $ sudo pip3 install pyqtgraph
 Install optional disassembler dependencies:
 
 ```bash
-# The capstone disassembler engine, for disassembly-based code signatures
-$ wget http://www.capstone-engine.org/download/2.1.2/capstone-2.1.2.tgz
-$ tar -zxvf capstone-2.1.2.tgz
-$ (cd capstone-2.1.2 && ./make.sh && sudo make install)
-$ (cd capstone-2.1.2/bindings/python && sudo python ./setup.py install)
+# Python2.7
+$ sudo apt-get install python-pip
+$ sudo pip install capstone
+```
+
+```bash
+# Python3.x
+$ sudo apt-get install python3-pip
+$ sudo pip3 install capstone
 ```
 
 Install optional extraction utilities:
