@@ -373,6 +373,18 @@ $ binwalk -e -M firmware.bin
 ```
 ***
 
+<a name="directory">
+### -C, --directory=&lt;str&gt;
+
+Set the output directory for extracted data (default: current working directory).
+
+Only applicable when used with the [--extract](#extract) or [--dd](#dd) options:
+
+```bash
+$ binwalk -e --directory=/tmp firmware.bin
+```
+***
+
 <a name="depth">
 ### -d, --depth=&lt;int&gt;
 
