@@ -19,16 +19,22 @@ class MyPlugin(binwalk.core.plugin.Plugin):
     # If not specified, the plugin will be enabled for all modules.
     MODULES = ['Signature']
 
-    # The init method is invoked once, prior to a module being run. 
+    # The init method is invoked once, during module initialization. 
     # At this point the module has been initialized, so plugins have access to the self.module object.
     # The self.module object is the currently running module instance; data from it can be read, but
     # should not be modified.
     def init(self):
         print ("MyPlugin initialized for module '%s'!" % self.module.name)
 
-    # The pre_scan method is invoked once, prior to the module scanning a file.
+    # The pre_scan method is invoked once, after the module has been loaded, but before any files
+    # have been processed.
     def pre_scan(self):
         print ("Module '%s' is about to be run!" % self.module.name)
+
+    # The new_file method is invoked once per file, after the file has been opened, but before
+    # the module has processed the file. It is passed an instance of binwalk.core.common.BlockFile.
+    def new_file(self, fp):
+        print ("Module '%s' is about to scan file '%s'!" % (self.module.name, fp.path))
 
     # The scan method is invoked each time the module registers a result during the file scan.
     # The plugin has full read/write access to the result data.
@@ -44,7 +50,7 @@ class MyPlugin(binwalk.core.plugin.Plugin):
         print ("Module '%s' has finished!" % self.module.name)
 ```
 
-Note that not all methods (`init`, `pre_scan`, `scan`, `post_scan`) must be declared; only use them as necessary.
+Note that not all methods (`init`, `pre_scan`, `new_file`, `scan`, `post_scan`) must be declared; only use them as necessary.
 
 Each plugin will be instantiated once per module, thus you should indicate which module(s) your plugin is intended for via the `self.MODULES` list. Valid module names for use in `self.MODULES` are:
 
@@ -56,10 +62,6 @@ Each plugin will be instantiated once per module, thus you should indicate which
 <tr>
     <td>Signature</td>
     <td>Scans input files for known code and data signatures</td>
-</tr>
-<tr>
-    <td>HexDiff</td>
-    <td>Performs hexdumps and colorized hexdiffs of input files</td>
 </tr>
 <tr>
     <td>Entropy</td>
