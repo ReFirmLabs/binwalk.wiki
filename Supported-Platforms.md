@@ -2,5 +2,5 @@
 |------------------|--------------|--------------------------|----------------------|
 | Linux | Excellent | Excellent | Very easy |
 | OSX | Excellent | Good | Very easy |
-| FreeBSD | Experimental | Poor | Easy from ports/security/binwalk |
-| Windows | Experimental | Poor | Unknown |
+| FreeBSD | Experimental | Unknown | Very easy |
+| Windows | Experimental | Poor | Very easy |
