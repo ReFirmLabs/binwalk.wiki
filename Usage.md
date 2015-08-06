@@ -66,7 +66,7 @@ DECIMAL         HEX             DESCRIPTION
 
 Load an alternate magic signature file instead of the default.
 
-Use this if you have a [custom magic signature file](http://binwalk.org/wiki/custom-magic-signatures/) containing signatures you want to search for:
+Use this if you have a [custom magic signature file](https://github.com/devttys0/binwalk/wiki/Signature-File-Format/) containing signatures you want to search for:
 
 ```bash
 $ binwalk -m ./foobar.mgc firmware.bin
