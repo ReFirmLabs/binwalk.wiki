@@ -217,6 +217,8 @@ DECIMAL         HEX             ENTROPY ANALYSIS
 8192            0x2000          0.972518
 ...
 ```
+
+**PYTHON API WARNING:** The graphing module used by binwalk ([pyqtgraph](http://www.pyqtgraph.org/)) invokes `os._exit` upon completion; this is apparently necessary to handle various QT issues. When running binwalk from the command line, entropy analysis is always done last, causing little worry. However, if invoking entropy analysis via the API, be sure to disable graphing ([--nplot](#nplot)) to prevent your script from exiting prematurely.
 ***
 
 <a name="save">
