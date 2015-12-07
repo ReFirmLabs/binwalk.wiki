@@ -650,11 +650,21 @@ $ binwalk -M -e --finclude='\.bin$' firmware.bin
 ***
 
 <a name="fexclude"></a>
-### -a, --fexclude=&lt;str&gt;
+### -p, --fexclude=&lt;str&gt;
 
 Do not scan files whose names match the given regex string. Particularly useful when combined with <a href="#matryoshka">--matryoshka</a> and <a href="#extract">--extract</a>
 
 ```bash
 $ binwalk -M -e --fexclude='\.pdf$' firmware_archive.zip
+```
+***
+
+<a name="status"></a>
+### -s, --status=&lt;str&gt;
+
+Enable the status server on the specified port number. The status server listens on localhost only and prints out human readable ASCII data related to the current scan status. You can connect to it with telnet, netcat, etc.
+
+```bash
+$ binwalk --status=8080 firmware_archive.zip
 ```
 ***
