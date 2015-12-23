@@ -2,7 +2,7 @@
 
 * [Supported Platforms](./Supported-Platforms)
 * [Getting Started](./Quick-Start-Guide)
-* [Binwalk Usage](./Usage)
+* [Binwalk Command Line Usage](./Usage)
 * [Binwalk IDA Plugin Usage](./Using-the-Binwalk-IDA-Plugin)
 
 ### Customization
