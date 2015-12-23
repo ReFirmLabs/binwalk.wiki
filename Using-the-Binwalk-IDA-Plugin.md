@@ -1,4 +1,4 @@
-### INSTALLATION
+### Installation
 
 The Binwalk IDA plugin can be installed using `setup.py` by specifying the path to your IDA installation directory:
 
