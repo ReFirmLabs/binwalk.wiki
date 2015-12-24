@@ -74,7 +74,7 @@ $ binwalk -E firmware.bin
 **HINT:** You can combine other scans with the entropy scan. For example, you can combine a signature scan with an entropy scan:
 
 ```bash
-$ binwalk -B -E fimware.bin
+$ binwalk -B -E firmware.bin
 
 DECIMAL   	HEX       	DESCRIPTION
 -------------------------------------------------------------------------------------------------------------------
