@@ -22,7 +22,7 @@ sys     0m0.156s
 
 Scanning 104,857,600 offsets for a single signature in .783 seconds on a 2.2GHz CPU equates to about one scan every 16 CPU clock cycles, which is respectable. 
 
-Of course, many factors may affect this type of metric (CPU core, HDD vs SSD, etc), but it does show that binwalk signature scans _scale_ very well:
+Of course, many factors may affect this type of metric (file contents, CPU core, HDD vs SSD, etc), but it does show that binwalk signature scans _scale_ very well:
 
 ```bash
 binwalk@ubuntu:~/tmp$ time binwalk -v 100MB.bin 
