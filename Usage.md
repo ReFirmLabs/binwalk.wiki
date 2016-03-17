@@ -662,7 +662,7 @@ $ binwalk -M -e --fexclude='\.pdf$' firmware_archive.zip
 ***
 
 <a name="status"></a>
-### -s, --status=&lt;str&gt;
+### -s, --status=&lt;int&gt;
 
 Enable the status server on the specified port number. The status server listens on localhost only and prints out human readable ASCII data related to the current scan status. You can connect to it with telnet, netcat, etc.
 
