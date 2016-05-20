@@ -344,24 +344,24 @@ $ binwalk -e firmware.bin
 ***
 
 <a name="dd">
-### -D, --dd=&lt;type:ext[:cmd]&gt;
+### -D, --dd=&lt;type[:ext[:cmd]]&gt;
 
 Extracts files identified during a [--signature](#signature) scan. Multiple --dd options may be specified.
 
 <ul>
-	<li><strong>type</strong> is a lower case string found in the signature description (regular expressions are supported)</li>
-	<li><strong>ext</strong> is the file extension to use when saving the data disk</li>
+	<li><strong>type</strong> is a *lower case* string contained in the signature description (regular expressions are supported)</li>
+	<li><strong>ext</strong> is the file extension to use when saving the data disk (default none)</li>
 	<li><strong>cmd</strong> is an optional command to execute after the data has been saved to disk</li>
 </ul>
 
 By default, the file name is the hexadecimal offset where the signature was found, unless an alternate file name is specified in the signature itself.
 
-The following example demonstrates specifying an extraction rule using the --dd option that will extract any signature that contains the string 'zip archive' with a file extension of 'zip', and subsequently execute the 'unzip' command.
+The following example demonstrates specifying an extraction rule using the --dd option that will extract any signature that contains the string 'zip archive' with a file extension of 'zip', and subsequently execute the 'unzip' command. Additionally, PNG images are extracted as-is with a 'png' file extension.
 
 Note the use of the '%e' placeholder. This placeholder will be replaced with the relative path to the extracted file when the unzip command is executed:
 
 ```bash
-$ binwalk -D 'zip archive:zip:unzip %e' firmware.bin
+$ binwalk -D 'zip archive:zip:unzip %e' -D 'png image:png' firmware.bin
 ```
 ***
 
