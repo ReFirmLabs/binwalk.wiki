@@ -59,6 +59,12 @@ And if the `-r` option is specified, any file signatures that couldn't be extrac
 $ binwalk -Mre firmware.bin
 ```
 
+To extract one specific signature type, specify one or more [[-D type|Usage#-d---ddtypeextcmd]] options:
+
+```bash
+$ binwalk -D 'png image:png' firmware.bin
+```
+
 ### Entropy Analysis
 
 What happens if binwalk doesn't report any signatures? Or, how do you know binwalk didn't miss anything interesting?
