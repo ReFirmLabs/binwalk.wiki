@@ -177,8 +177,8 @@ Currently supported tags are:
 |---------|---------------|-------------|
 | invalid | N/A | Marks a signature as invalid |
 | name | str | Specifies the name of the file (used during extraction) |
-| file-size | int | Specifies the size of the file (used during extraction) |
-| offset-adjust | int | Specifies an offset into the signature for extraction |
+| size | int | Specifies the size of the file (used during extraction) |
+| offset | int | Specifies an offset into the signature for extraction |
 | jump | int | Tells binwalk to jump to the specified offset and resume scanning |
 | strlen | int | Specifies the size of a string (used with `string`) |
 | string | N/A | Truncates any strings on the current line to `strlen` bytes |
