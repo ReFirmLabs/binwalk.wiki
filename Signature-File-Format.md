@@ -184,6 +184,8 @@ Currently supported tags are:
 | string | N/A | Truncates any strings on the current line to `strlen` bytes |
 | adjust | int | Adjust the reported signature offset by n number of bytes |
 
+#### Tag a Signature Result as Invalid
+
 The most common tag is `invalid`, which can be used to build false positive detection directly into any magic signature:
 
 ```bash
@@ -197,7 +199,40 @@ The most common tag is `invalid`, which can be used to build false positive dete
 
 All other tags are ignored if an invalid tag is encountered while applying a signature to a block of data.
 
-Most tags, such as `invalid`, are fairly straight forward in use, with the exception of `strlen` and `string`. These are used when the length of a not-NULL-terminated string is stored separately from the string itself.
+#### Specify a Signature's Data Size
+
+Tags that take no arguments, such as `invalid`, are fairly straight forward to use. However, tags that accept arguments are quite easy as well. The most commonly used tags that require arguments are `size` and `jump`, which respectively allow you to specify the size of the data to extract from a file, and a relative offset that binwalk should continue scanning from.
+
+For example, let's say we have a file system named `FooBar`, and in the `FooBar` file system header there is a size field that says how big the file system is:
+
+```bash
+0    string    FooBar\x00\x00   FooBar filesystem,
+>8   lelong    x                size: %d
+```
+
+During extraction, we would only want to extract `size` bytes of data from the input file. We can tell binwalk about the size field using the `size` tag:
+
+```bash
+0    string    FooBar\x00\x00   FooBar filesystem,
+>8   lelong    x                size: %d
+>8   lelong    x                {size:%d}
+```
+
+Likewise, we probably don't want binwalk to waste its time scanning all the data inside the `FooBar` file system, so we can tell binwalk to jump ahead by `size` bytes:
+
+```bash
+0    string    FooBar\x00\x00   FooBar filesystem,
+>8   lelong    x                size: %d
+>8   lelong    x                {size:%d}
+>8   lelong    x                {jump:%d}
+```
+
+The `size` and `jump` tags will not be displayed to the end user, but only used internally by binwalk.
+
+
+#### Specifying the Length of Non-NULL-Terminated Strings
+
+The `strlen` and `string` tags are used when the length of a not-NULL-terminated string is stored separately from the string itself.
 
 A simple practical example are ZIP archive headers, which include the names of the archived files:
 
