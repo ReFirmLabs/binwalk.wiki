@@ -175,14 +175,15 @@ Currently supported tags are:
 
 | Keyword | Argument Type | Description |
 |---------|---------------|-------------|
-| invalid | N/A | Marks a signature as invalid |
-| name | str | Specifies the name of the file (used during extraction) |
-| size | int | Specifies the size of the file (used during extraction) |
-| offset | int | Specifies an offset into the signature for extraction |
-| jump | int | Tells binwalk to jump to the specified offset and resume scanning |
-| strlen | int | Specifies the size of a string (used with `string`) |
-| string | N/A | Truncates any strings on the current line to `strlen` bytes |
 | adjust | int | Adjust the reported signature offset by n number of bytes |
+| invalid | N/A | Marks a signature as invalid |
+| jump | int | Tells binwalk to jump to the specified offset and resume scanning |
+| many | N/A | Tells binwalk to only display the first hit to a signature, even if the hits do not directly follow eachother. |
+| name | str | Specifies the name of the file (used during extraction) |
+| offset | int | Specifies an offset into the signature for extraction |
+| size | int | Specifies the size of the file (used during extraction) |
+| string | N/A | Truncates any strings on the current line to `strlen` bytes |
+| strlen | int | Specifies the size of a string (used with `string`) |
 
 #### Tag a Signature Result as Invalid
 
