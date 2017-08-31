@@ -180,7 +180,7 @@ Currently supported tags are:
 | jump | int | Tells binwalk to jump to the specified offset and resume scanning |
 | many | N/A | Tells binwalk to only display the first hit to a signature, even if the hits do not directly follow eachother. |
 | name | str | Specifies the name of the file (used during extraction) |
-| offset | int | Specifies an offset into the signature for extraction |
+| location | int | Specifies an expected offset where the signature should be found in a file |
 | size | int | Specifies the size of the file (used during extraction) |
 | string | N/A | Truncates any strings on the current line to `strlen` bytes |
 | strlen | int | Specifies the size of a string (used with `string`) |
