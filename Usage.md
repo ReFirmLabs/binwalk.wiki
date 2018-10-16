@@ -288,6 +288,8 @@ Any arbitrary number of files may be diffed; additional useful options are [--bl
 ```bash
 $ binwalk -W --block=8 --length=64 firmware1.bin firmware2.bin firmware3.bin
 ```
+
+Note: if you need to page the output install the `most` utility since it better supports paging of colorized output.
 ***
 
 <a name="green"></a>
