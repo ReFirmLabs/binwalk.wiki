@@ -54,14 +54,14 @@ Binwalk signature files support the following data types:
 | string | Arbitrary sequence of bytes |
 | regex | A regular expression to be matched |
 
-All integer data types (`byte`, `short`, `long`, `quad`, `date`) support the following endianess prefixes:
+All integer data types (`byte`, `short`, `long`, `quad`, `date`) support the following endianness prefixes:
 
 | Prefix | Example | Description |
 |--------|---------|-------------|
 | be | belong | Big endian |
 | le | lelong | Little endian |
 
-If no endianess prefix is provided, big endian is assumed. Best practice dictates that the endianess should be explicitly specified.
+If no endianness prefix is provided, big endian is assumed. Best practice dictates that the endianness should be explicitly specified.
 
 All integer data types (`byte`, `short`, `long`, `quad`, `date`) also support the following signedness prefixes:
 
