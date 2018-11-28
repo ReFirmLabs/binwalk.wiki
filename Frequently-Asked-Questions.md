@@ -58,7 +58,7 @@ This is true of certain files, such as tarballs, whose signature is located at s
 
 Native Windows support is currently under development. Core functionality has been tested successfully on Windows 7 using the latest code from the master branch.
 
-## Why are some files extracted by binwalk larger than expected? ##
+## Why are some extracted files larger than expected? ##
 
 This is a common source of confusion, and this concern has been raised in issues #153 and #367. The bottom line is that this is intentional and expected behavior and shouldn't be a cause for concern. For those interested in the details, keep reading...
 
