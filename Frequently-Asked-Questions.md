@@ -54,11 +54,11 @@ If XYZ file type is supported and is either not detected, or incorrectly being f
 
 This is true of certain files, such as tarballs, whose signature is located at some non-zero offset. The magic bytes for tarball files, for example, are located 257 bytes into the actual tarball file, so you must scan at least the first 257 bytes of a tarball file before binwalk can properly identify it.
 
-## Does binwalk work on Windows?
+### Does binwalk work on Windows?
 
 Native Windows support is currently under development. Core functionality has been tested successfully on Windows 7 using the latest code from the master branch.
 
-## Why are some extracted files larger than expected? ##
+### Why are some extracted files larger than expected?
 
 This is a common source of confusion, and this concern has been raised in issues #153 and #367. The bottom line is that this is intentional and expected behavior and shouldn't be a cause for concern. For those interested in the details, keep reading...
 
