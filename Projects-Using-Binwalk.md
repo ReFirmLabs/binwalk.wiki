@@ -1,6 +1,6 @@
 Here is an incomplete list of some projects and reverse engineering efforts that have found binwalk useful:
 
-* <a href="http://firmware-mod-kit.googlecode.com">The Firmware-Mod-Kit</a>
+* <a href="https://github.com/mirror/firmware-mod-kit">The Firmware-Mod-Kit</a>
 * <a href="http://faked.org/wiki/Promise_VTrak_M500f">Promise VTrak M500F</a>
 * <a href="http://reversemode.com/index.php?option=com_mamblog&Itemid=15&task=show&action=view&id=77&Itemid=15">Reversing Dell's DRAC Firmware</a>
 * <a href="http://0entropy.blogspot.com/2011/08/firmware-reverse-engineering.html">Firmware Reversing: Sagem F@st 1500WG</a>
