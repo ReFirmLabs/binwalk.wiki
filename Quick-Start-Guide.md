@@ -75,7 +75,7 @@ Entropy analysis can help identify interesting sections of data inside a firmwar
 $ binwalk -E firmware.bin
 ```
 
-![Entropy analysis](http://binwalk.org/wp-content/uploads/2013/11/entropy.png)
+![Entropy analysis](https://user-images.githubusercontent.com/34044521/61085404-2cca8000-a3fe-11e9-9555-98b258c9e249.png?s=100)
 
 **HINT:** You can combine other scans with the entropy scan. For example, you can combine a signature scan with an entropy scan:
 
