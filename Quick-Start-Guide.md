@@ -3,7 +3,7 @@
 Download binwalk:
 
 ```bash
-$ wget https://github.com/devttys0/binwalk/archive/master.zip
+$ wget https://github.com/ReFirmLabs/binwalk/archive/master.zip
 $ unzip master.zip
 ```
 
@@ -19,7 +19,7 @@ Debian users can install all optional and suggested extractors/dependencies usin
 $ sudo ./binwalk-master/deps.sh
 ```
 
-If you are not a Debian user, or if you wish to install only selected dependencies, see the [INSTALL](https://github.com/devttys0/binwalk/blob/master/INSTALL.md) documentation for more details.
+If you are not a Debian user, or if you wish to install only selected dependencies, see the [INSTALL](https://github.com/ReFirmLabs/binwalk/blob/master/INSTALL.md) documentation for more details.
 
 ### Scanning Firmware
 
