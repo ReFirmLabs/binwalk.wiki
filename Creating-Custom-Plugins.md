@@ -83,4 +83,4 @@ Each plugin will be instantiated once per module, thus you should indicate which
 
 ### Plugin Activation
 
-Activating a plugin is as simple as dropping it in binwalk's plugin directory `$HOME/.binwalk/plugins/`. The plugin will then be loaded on all subsequent binwalk scans. 
+Activating a plugin is as simple as dropping it in binwalk's plugin directory `$HOME/.config/binwalk/plugins/`. The plugin will then be loaded on all subsequent binwalk scans. 
