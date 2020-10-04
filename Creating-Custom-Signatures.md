@@ -1,6 +1,6 @@
 ### Adding Signatures to Binwalk
 
-Custom signatures can be added to binwalk either through a custom signature file specified on the command line via the [--magic](https://github.com/devttys0/binwalk/wiki/Usage#magic) option, or by adding them to your `$HOME/.config/binwalk/magic` directory.
+Custom signatures can be added to binwalk either through a custom signature file specified on the command line via the [--magic](https://github.com/devttys0/binwalk/wiki/Usage#magic) option, or by adding them to your `$HOME/.config/binwalk/magic` directory (or `$HOME/.binwalk/magic` if the previous location doesn't work).
 
 ### Creating a Simple Signature
 
