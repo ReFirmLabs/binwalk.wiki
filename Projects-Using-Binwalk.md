@@ -31,4 +31,4 @@ Here is an incomplete list of some projects and reverse engineering efforts that
 * <a href="http://mi2.forum2go.nl/mi2-hacking-f4.html">Mi2/PDCtouch Hacking</a>
 * <a href="http://www.diva-portal.org/smash/get/diva2:649678/FULLTEXT01.pdf">Attacking Programmable Logic Controllers</a>
 * [DjBinwalk](https://labs.nccgroup.com/djbinwalk/)
-
+* [NAT Slipstreaming](https://github.com/samyk/slipstream)
