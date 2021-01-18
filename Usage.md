@@ -338,7 +338,7 @@ $ binwalk -W --terse firmware1.bin firmware2.bin firmware3.bin
 <a name="extract"></a>
 ### -e, --extract
 
-Loads common [--dd](#dd) extraction rules from a predefined file.
+Loads common [--dd](#dd) extraction rules from a [predefined file](https://github.com/ReFirmLabs/binwalk/blob/master/src/binwalk/config/extract.conf) and user-specific rules from `~/.config/binwalk/extract.conf`.
 
 ```bash
 $ binwalk -e firmware.bin
