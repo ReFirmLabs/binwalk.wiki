@@ -1,7 +1,1 @@
-| Operating System | Core Support | Optional Feature Support | Ease of Installation |
-|------------------|--------------|--------------------------|----------------------|
-| Linux | Excellent | Excellent | Very easy |
-| OSX | Excellent | Good | Very easy |
-| Cygwin | Excellent | Good | Very easy |
-| FreeBSD | Experimental | Unknown | Very easy |
-| Windows | Experimental | Poor | Very easy |
+Currently, only 64-bit Linux operating systems are supported, with Ubuntu or Ubuntu-based systems being preferred.
