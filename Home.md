@@ -4,12 +4,6 @@
 * [Getting Started](./Quick-Start-Guide)
 * [Binwalk Command Line Usage](./Usage)
 
-### Customization
-
-* [Scripting With the Python API](./Scripting-With-the-Python-API)
-* [Creating Custom Signatures](./Creating-Custom-Signatures)
-* [Creating Custom Plugins](./Creating-Custom-Plugins)
-
 ### Miscellaneous
 
 * [Speed Tests](./Speed-Tests)
