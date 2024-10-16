@@ -1,7 +1,8 @@
 ### Installation
 
 * [Supported Platforms](./Supported-Platforms)
-* [Compiling Binwalk From Source](./Compile-From-Source)
+* [Compiling From Source](./Compile-From-Source)
+* [Building a Docker Image](./Building-A-Binwalk-Docker-Image)
 
 ### Usage
 
