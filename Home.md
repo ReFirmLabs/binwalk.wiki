@@ -7,7 +7,6 @@
 ### Usage
 
 * [Getting Started](./Quick-Start-Guide)
-* [Binwalk Command Line Usage](./Usage)
 
 ### Miscellaneous
 
