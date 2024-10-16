@@ -1,6 +1,10 @@
-### Installation and Usage
+### Installation
 
 * [Supported Platforms](./Supported-Platforms)
+* [Compiling Binwalk From Source](./Compile-From-Source)
+
+### Usage
+
 * [Getting Started](./Quick-Start-Guide)
 * [Binwalk Command Line Usage](./Usage)
 
