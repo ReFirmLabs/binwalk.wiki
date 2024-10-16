@@ -1,5 +1,3 @@
-## Building Binwalk From Source
-
 > [!NOTE]
 > The following assumes you are running Ubuntu, or an Ubuntu-based operating system
 
