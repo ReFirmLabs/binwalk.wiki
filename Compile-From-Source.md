@@ -35,3 +35,8 @@ Compile Binwalk:
 cd binwalk
 cargo build --release
 ```
+
+> [!TIP]
+> The compiled binary will be located at `binwalk/target/release/binwalk`.
+>
+> You may copy it to, and run it from, any directory you prefer.
