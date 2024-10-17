@@ -6,7 +6,7 @@
 
 ### Usage
 
-* [Getting Started](./Quick-Start-Guide)
+* [Analyzing and Extracting File Data](./Quick-Start-Guide)
 
 ### Miscellaneous
 
