@@ -8,7 +8,7 @@
 
 * [Analyzing and Extracting File Data](./Quick-Start-Guide)
 * [Generating and Interpreting Entropy Graphs](./Generating-Entropy-Graphs)
-* [Saving Results to a JSON file](./JSON-Analysis-results)
+* [Saving Results to a JSON file](./JSON-Analysis-Results)
 
 ### Miscellaneous
 
