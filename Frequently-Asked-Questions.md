@@ -16,6 +16,8 @@ Medium confidence; a reasonable amount of validation/sanity-checking was perform
 
 Low confidence; the "magic bytes" for the reported file type were identified, but little-to-no additional validation was performed
 
+***
+
 ### How can I see what file signatures Binwalk supports?
 
 Use the `--list` command line argument:
@@ -108,4 +110,20 @@ ZSTD compressed data               zstd                               zstd
 Total signatures: 78
 Extractable signatures: 53
 ```
+
+***
+
+### How do I include or exclude specific signatures from a scan?
+
+Use the `--include` and `--exclude` options:
+
 ```
+$ binwalk --include=7zip,bzip2,zip,zstd file_name.bin
+```
+
+```
+$ binwalk --exclude=png,gif,jpeg file_name.bin
+```
+
+> [!TIP]
+> Pass `--include` and `--exclude` the values displayed in the `Signature Name` column of the `--list` output (above).
