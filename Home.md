@@ -7,6 +7,7 @@
 ### Usage
 
 * [Analyzing and Extracting File Data](./Quick-Start-Guide)
+* [Generating and Interpreting Entropy Graphs](./Generating-Entropy-Graphs)
 
 ### Miscellaneous
 
