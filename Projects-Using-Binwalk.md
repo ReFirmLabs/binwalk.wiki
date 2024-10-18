@@ -1,13 +1,11 @@
 Here is an incomplete list of some projects and reverse engineering efforts that have found binwalk useful:
 
+* <a href="https://medium.com/@abdelwahabshandy/ctflearn-binwalk-a5d7ef0f37ac">CTF Forensics</a>
 * <a href="https://github.com/mirror/firmware-mod-kit">The Firmware-Mod-Kit</a>
 * <a href="http://0entropy.blogspot.com/2011/08/firmware-reverse-engineering.html">Firmware Reversing: Sagem F@st 1500WG</a>
 * <a href="http://0entropy.blogspot.com/2011_08_01_archive.html">Firmware Reversing: Netgear DG834PN</a>
-* <a href="http://www.devttys0.com/2011/07/reverse-engineering-vxworks-firmware-wrt54gv8/">Reverse Engineering VxWorks</a>
 * <a href="http://cweiske.de/tagebuch/auerswald-firmware.htm">Extracting Auerswald COMpact 3000 Firmware</a>
 * <a href="http://console-cowboys.blogspot.com/2012/01/trendnet-cameras-i-always-feel-like.html">Trendnet Webcam Vulnerability</a>
-* <a href="http://research.shell-storm.org/files/research-28-en.php">Defcon 2012 CTF Quals</a>
-* <a href="http://www.poppopret.org/dl/Owning%20the%20Network%20-%20Adventures%20in%20Router%20Rootkits.pdf">Adventures in Router Rootkits (rpef)</a>
 * <a href="https://media.blackhat.com/bh-us-12/Briefings/Santamarta/BH_US_12_Santamarta_Backdoors_WP.pdf">A Journey Into the Secrets of Industrial Firmware</a>
 * <a href="http://www.matasano.com/research/microcellbricks/microcellbricks-slides.pdf">How many bricks does it take to crack a microcell?</a>
 * <a href="http://www.mobileread.com/forums/showpost.php?p=2430551&postcount=21">Kindle developer's corner</a>
