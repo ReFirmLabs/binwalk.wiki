@@ -6,7 +6,7 @@
 
 ### Usage
 
-* [Analyzing and Extracting File Data](./Quick-Start-Guide)
+* [Analyzing and Extracting File Data](./File-Analysis-and-Extraction)
 * [Generating and Interpreting Entropy Graphs](./Generating-Entropy-Graphs)
 * [Saving Results to a JSON file](./JSON-Analysis-Results)
 * [Error Logs and Debug Messages](./Errors-and-Debugging)
