@@ -2,7 +2,7 @@
 
 Binwalk includes a library that can be integrated into other Rust projects.
 
-You will need to install the following system dependencies to build the Binwalk library:
+You will need to install the following system dependencies:
 
 ```
 sudo apt install build-essential libfontconfig1-dev liblzma-dev
