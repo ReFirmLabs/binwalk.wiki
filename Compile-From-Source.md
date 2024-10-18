@@ -1,7 +1,7 @@
 > [!NOTE]
 > The following assumes you are running Ubuntu, or an Ubuntu-based operating system
 
-### Step 1
+## Step 1
 
 Install the Rust compiler:
 
@@ -11,7 +11,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 . $HOME/.cargo/env
 ```
 
-### Step 2
+## Step 2
 
 Download binwalk:
 
@@ -19,7 +19,7 @@ Download binwalk:
 sudo apt install git
 git clone https://github.com/ReFirmLabs/binwalk
 ```
-### Step 3
+## Step 3
 
 Install dependencies:
 
@@ -27,7 +27,12 @@ Install dependencies:
 sudo ./binwalk/dependencies/ubuntu.sh
 ```
 
-### Step 4
+> [!TIP]
+> To only install build dependencies, skip the above script and instead:
+>
+> ```sudo apt install build-essential libfontconfig1-dev liblzma-dev```
+
+## Step 4
 
 Compile Binwalk:
 
