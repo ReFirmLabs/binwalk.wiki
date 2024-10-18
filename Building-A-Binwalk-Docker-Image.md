@@ -1,6 +1,7 @@
 > [!NOTE]
 > The following assumes you are running an Ubuntu, or similar, operating system.
-> The `sudo apt` commands may be different for your system.
+> 
+> The `sudo apt` commands may be different depending on your system.
 
 ### Step 1
 
