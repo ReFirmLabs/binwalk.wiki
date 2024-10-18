@@ -25,7 +25,7 @@ Build the docker image:
 
 ```bash
 cd binwalk
-docker build -t binwalk .
+sudo docker build -t binwalk .
 ```
 
 > [!TIP]
