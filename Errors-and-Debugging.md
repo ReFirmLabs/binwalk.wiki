@@ -8,6 +8,10 @@ RUST_LOG=off binwalk -Me file_name.bin
 ```
 
 ```
+# Only display status updates (every 30 seconds)
+RUST_LOG='binwalk/^Waiting|^Queue' binwalk -Me file_name.bin
+```
+```
 # Only display log messages of 'info' priority or higher
 RUST_LOG=info binwalk -Me file_name.bin
 ```
