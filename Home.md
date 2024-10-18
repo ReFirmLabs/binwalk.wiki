@@ -13,6 +13,7 @@
 
 ### Miscellaneous
 
+* [Supported File Types](./Supported-Signatures)
 * [Speed Tests](./Speed-Tests)
 * [Frequently Asked Questions](./Frequently-Asked-Questions)
 * [Projects That Use Binwalk](./Projects-Using-Binwalk)
