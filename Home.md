@@ -12,6 +12,7 @@
 * [Generating and Interpreting Entropy Graphs](./Generating-Entropy-Graphs)
 * [Saving Results to a JSON file](./JSON-Analysis-Results)
 * [Error Logs and Debug Messages](./Errors-and-Debugging)
+* [Binwalk-UI](./Binwalk-UI)
 
 ### Miscellaneous
 
