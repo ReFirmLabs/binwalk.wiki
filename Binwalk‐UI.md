@@ -5,8 +5,6 @@ binwalk-ui -Me /tmp/firmware.bin
 ```
 ![image](https://github.com/user-attachments/assets/e3932978-8bdb-4e6c-bd29-a1b0c8d72d95)
 
-This is especially useful when recursively extracting very large files which may take several minutes, or when debugging.
-
 > [!NOTE]
 > You must have the `screen` utility installed:
 >
