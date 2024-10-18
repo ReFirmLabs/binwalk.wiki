@@ -1,6 +1,7 @@
 Here is an incomplete list of some projects and reverse engineering efforts that have found binwalk useful:
 
 * <a href="https://medium.com/@abdelwahabshandy/ctflearn-binwalk-a5d7ef0f37ac">CTF Forensics</a>
+* <a href="https://sergioprado.blog/reverse-engineering-router-firmware-with-binwalk/">Reverse Engineering TP-Link Archer C7</a>
 * <a href="https://github.com/mirror/firmware-mod-kit">The Firmware-Mod-Kit</a>
 * <a href="http://0entropy.blogspot.com/2011/08/firmware-reverse-engineering.html">Firmware Reversing: Sagem F@st 1500WG</a>
 * <a href="http://0entropy.blogspot.com/2011_08_01_archive.html">Firmware Reversing: Netgear DG834PN</a>
