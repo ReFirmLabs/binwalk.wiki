@@ -17,6 +17,15 @@ binwalk -e /tmp/firmware.bin
 binwalk -Me /tmp/firmware.bin
 ```
 
+> [!TIP]
+> Use the `--include` and `--exclude` arguments to include or exclude specific signatures by name:
+>
+> ```
+> binwalk --exclude=jpeg,png,gif /tmp/firmware.bin
+> ```
+>
+> The signature names are displayed under the `Signature Name` column of the [signature list](../Supported-Signatures).
+
 ## Output
 
 Results are color-coded to indicate confidence:
