@@ -29,10 +29,4 @@ docker build -t binwalk .
 ```
 
 > [!TIP]
-> To get colorized output from Binwalk, use docker's `-t` flag.
->
-> To share a local directory with the docker image, use docker's `-v` flag.
->
-> The default working directory inside the docker image is `/home/appuser`.
->
 > `sudo docker run -t -v .:/home/appuser binwalk ./firmware.bin`
