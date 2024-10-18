@@ -1,6 +1,8 @@
 In the context of file analysis, [Entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) represents the randomness of the data contained in a file.
 
-Since compressed and encrypted data is, by nature, very random, this is useful for identifying sections of a file that may be compressed or encrypted.
+Both compression and encryption algorithms seek to remove repetitive data. Although they do it for different reasons, the end result is that both compressed and encrypted data is, by nature, very random.
+
+This makes entropy analysis very useful for identifying sections of a file that may be compressed or encrypted!
 
 Binwalk can be used to generate an entropy graph of a file where the x-axis represents the file offset and y axis represents the file data's entropy; the y-axis of this graph is a unit-less scale of `0` (not random at all) to `8` (very random).
 
