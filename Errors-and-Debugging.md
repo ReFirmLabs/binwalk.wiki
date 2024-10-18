@@ -19,5 +19,7 @@ RUST_LOG=debug binwalk -Me file_name.bin
 
 > [!TIP]
 > The `RUST_LOG` environment variable can specify much more fine-grained behavior than 
-> what is shown above. See the [env_logger](https://docs.rs/env_logger/latest/env_logger/)
+> what is shown above.
+> 
+> See the [env_logger](https://docs.rs/env_logger/latest/env_logger/)
 > documentation for more detail.
