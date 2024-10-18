@@ -1,11 +1,13 @@
-Binwalk version 3 is significantly faster than previous Binwalk versions, thanks to two major factors:
+Binwalk version 3 provides significant improvements in both speed and accuracy.
+
+These improvements are primarily thanks to two major factors:
 
 1. A complete re-write in Rust
 2. The use of custom file parsers
 
-The first is obvious: Rust, being a compiled language, is inherently faster than Python, an interpreted language.
+Rust, being a compiled language, is inherently faster than Python, an interpreted language.
 
-The second is perhaps less obvious. Wouldn't running additional code to parse and validate each identified file type actually slow down analysis? The answer is, generally, no. The file parsers not only validate that an identified file type is correctly formatted (resulting in fewer false positives), but also identify the size of the file's data. This means that Binwalk does not have to waste time scanning the contents of, say, a gzip file; it can confidently skip over the compressed gzip data and resume analysis from the end of the compressed data on wards.
+The custom file parsers not only validate that an identified file type is correctly formatted (resulting in fewer false positives), but also identify the size of the file's data. This means that Binwalk does not have to waste time scanning the contents of, say, a gzip file; it can confidently skip over the compressed gzip data and resume analysis from the end of the compressed data on wards.
 
 The accuracy and speed of results reported by Binwalkv3 vs Binwalkv2 speak for themselves:
 
