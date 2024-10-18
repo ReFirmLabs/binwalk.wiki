@@ -3,7 +3,7 @@
 > 
 > The `sudo apt` commands may be different depending on your system.
 
-### Step 1
+## Step 1
 
 Install docker:
 
@@ -11,7 +11,7 @@ Install docker:
 sudo apt install docker.io
 ```
 
-### Step 2
+## Step 2
 
 Download binwalk:
 
@@ -19,7 +19,7 @@ Download binwalk:
 sudo apt install git
 git clone https://github.com/ReFirmLabs/binwalk
 ```
-### Step 3
+## Step 3
 
 Build the docker image:
 
