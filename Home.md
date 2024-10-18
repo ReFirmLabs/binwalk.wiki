@@ -17,4 +17,3 @@
 
 * [Speed and Accuracy](./Speed-and-Accuracy)
 * [Frequently Asked Questions](./Frequently-Asked-Questions)
-* [Projects That Use Binwalk](./Projects-Using-Binwalk)
