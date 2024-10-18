@@ -3,6 +3,7 @@
 * [Supported Platforms](./Supported-Platforms)
 * [Compiling From Source](./Compile-From-Source)
 * [Building a Docker Image](./Building-A-Binwalk-Docker-Image)
+* [Using the Binwalk API](./Using-the-Rust-Library)
 
 ### Usage
 
