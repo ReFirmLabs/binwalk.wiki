@@ -8,11 +8,12 @@ You will need to install the following system dependencies to build the Binwalk 
 sudo apt install build-essential libfontconfig1-dev liblzma-dev
 ```
 
-Detailed API documentation can be found in the Rust documentation:
-
-```
-cargo doc --open
-```
+> [!TIP] 
+> Detailed API documentation can be found in Binwalk's Rust documentation:
+>
+> ```
+> cargo doc --open
+> ```
 
 ## Example
 
