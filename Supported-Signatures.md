@@ -2,14 +2,18 @@ Binwalk supports a wide variety of file and data signatures; these can be viewed
 
 ```
 $ binwalk --list
------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------
 Signature Description              Signature Name                     Extraction Utility
------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------
 7-zip archive data                 7zip                               7z
 AES S-Box                          aes_sbox                           None
 Android sparse image               android_sparse                     Built-in
 Apple Disk iMaGe                   dmg                                dmg2img
+APple File System                  apfs                               7zzs
 Arcadyan obfuscated LZMA           arcadyan                           Built-in
+Autel obfuscated firmware          autel                              Built-in
+BIN firmware header                binhdr                             None
+BTRFS file system                  btrfs                              None
 bzip2 compressed data              bzip2                              Built-in
 CFE bootloader                     cfe                                None
 CHK firmware header                chk                                None
@@ -49,6 +53,7 @@ LZO compressed data                lzop                               lzop
 Microsoft Cabinet archive          cab                                cabextract
 Motorola S-record                  srecord                            srec2bin
 Motorola S-record (generic)        srecord_generic                    srec2bin
+NTFS partition                     ntfs                               tsk_recover
 OpenSSL encryption                 openssl                            None
 PackImg firmware header            packimg                            None
 Pcap-NG capture file               pcapng                             Built-in
@@ -69,6 +74,7 @@ SHA256 hash constants              sha256                             None
 SquashFS file system               squashfs                           sasquatch
 SVG image                          svg                                Built-in
 TP-Link firmware header            tplink                             None
+TP-Link RTOS firmware              tplink_rtos                        None
 TRX firmware image                 trx                                Built-in
 UBI image                          ubi                                ubireader_extract_images
 UBIFS image                        ubifs                              ubireader_extract_files
@@ -77,16 +83,17 @@ UEFI PI firmware volume            uefi_pi_volume                     uefi-firmw
 uImage firmware image              uimage                             Built-in
 VxWorks symbol table               vxworks_symtab                     Built-in
 VxWorks WIND kernel version        wind_kernel                        None
+Windows CE binary image            wince                              Built-in
 Windows PE binary                  pe                                 None
 XZ compressed data                 xz                                 Built-in
 YAFFSv2 filesystem                 yaffs                              unyaffs
-ZIP archive                        zip                                unzip
+ZIP archive                        zip                                7z
 Zlib compressed file               zlib                               Built-in
 ZSTD compressed data               zstd                               zstd
------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------
 
-Total signatures: 78
-Extractable signatures: 53
+Total signatures: 85
+Extractable signatures: 57
 ```
 
 > [!NOTE]
