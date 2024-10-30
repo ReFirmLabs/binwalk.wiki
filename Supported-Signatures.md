@@ -88,3 +88,10 @@ ZSTD compressed data               zstd                               zstd
 Total signatures: 78
 Extractable signatures: 53
 ```
+
+> [!NOTE]
+> Signatures displayed in `yellow` are prone to false positives, and by default, only searched for
+> at the beginning of each file.
+
+> [!TIP]
+> To search for *all* signatures at *all* file offsets, use the `--search-all` command line option.
