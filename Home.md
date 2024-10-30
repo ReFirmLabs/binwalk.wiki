@@ -16,5 +16,6 @@
 
 ### Miscellaneous
 
+* [Limitations](./Limitations)
 * [Speed and Accuracy](./Speed-and-Accuracy)
 * [Frequently Asked Questions](./Frequently-Asked-Questions)
