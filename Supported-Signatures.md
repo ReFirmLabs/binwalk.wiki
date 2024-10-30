@@ -90,7 +90,7 @@ Extractable signatures: 53
 ```
 
 > [!NOTE]
-> Signatures displayed in `yellow` are prone to false positives, and by default, only searched for
+> When run in a terminal, signatures displayed in `yellow` are prone to false positives, and by default, only searched for
 > at the beginning of each file.
 
 > [!TIP]
