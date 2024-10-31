@@ -1,7 +1,7 @@
 ### Installation
 
 * [Supported Platforms](./Supported-Platforms)
-* [Cargo Install](./Cargo-Installation)
+* [Cargo Installation](./Cargo-Installation)
 * [Compiling From Source](./Compile-From-Source)
 * [Building a Docker Image](./Building-A-Binwalk-Docker-Image)
 
