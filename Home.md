@@ -1,6 +1,7 @@
 ### Installation
 
 * [Supported Platforms](./Supported-Platforms)
+* [Cargo Install](./Cargo-Installation)
 * [Compiling From Source](./Compile-From-Source)
 * [Building a Docker Image](./Building-A-Binwalk-Docker-Image)
 * [Using the Binwalk API](./Using-the-Rust-Library)
