@@ -4,7 +4,6 @@
 * [Cargo Install](./Cargo-Installation)
 * [Compiling From Source](./Compile-From-Source)
 * [Building a Docker Image](./Building-A-Binwalk-Docker-Image)
-* [Using the Binwalk API](./Using-the-Rust-Library)
 
 ### Usage
 
@@ -14,6 +13,7 @@
 * [Saving Results to a JSON file](./JSON-Analysis-Results)
 * [Error Logs and Debug Messages](./Errors-and-Debugging)
 * [Binwalk-UI](./Binwalk‐UI)
+* [Using the Binwalk API](./Using-the-Rust-Library)
 
 ### Miscellaneous
 
