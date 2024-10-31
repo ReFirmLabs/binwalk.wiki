@@ -27,7 +27,13 @@ cargo new my_project
 
 ### Step 2
 
-Add the following dependency to your project's `Cargo.toml` file:
+To use the latest release, add the following dependency to your project's `Cargo.toml` file:
+
+```toml
+binwalk = "3.1.0"
+```
+
+To build against the the latest master branch (possibly unstable), add the following dependency to your project's `Cargo.toml` file:
 
 ```toml
 binwalk = { git = "https://github.com/ReFirmLabs/binwalk.git" }
