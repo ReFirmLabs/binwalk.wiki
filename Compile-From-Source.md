@@ -45,3 +45,10 @@ cargo build --release
 > The compiled binary will be located at `binwalk/target/release/binwalk`.
 >
 > You may copy it to, and run it from, any directory you prefer.
+
+> [!NOTE]
+> You can stay up-to-date with the latest "bleeding-edge" updates at any time by pulling from the github repository and re-building:
+> ```
+> git pull
+> cargo build --release
+> ```
