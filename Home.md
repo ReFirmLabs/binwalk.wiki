@@ -8,6 +8,7 @@
 ### Usage
 
 * [Analyzing and Extracting File Data](./File-Analysis-and-Extraction)
+* [Carving Raw File Contents](./Carving-File-Data)
 * [Displaying Supported File Types](./Supported-Signatures)
 * [Generating and Interpreting Entropy Graphs](./Generating-Entropy-Graphs)
 * [Saving Results to a JSON file](./JSON-Analysis-Results)
