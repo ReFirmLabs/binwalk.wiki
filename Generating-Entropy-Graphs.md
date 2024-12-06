@@ -17,4 +17,5 @@ binwalk --entropy a8v2.2-up-noboot_2023-08-24_21.42.12.bin
 ![example entropy](https://github.com/ReFirmLabs/binwalk/blob/master/images/entropy.png)
 
 > [!TIP]
-> The entropy graph will be saved as a PNG to your current working directory
+> By default, the entropy graph will be saved as a PNG to your current working directory.
+> Use the `--png` argument to specify an alternative PNG output file.
