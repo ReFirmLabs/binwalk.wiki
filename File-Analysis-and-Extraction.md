@@ -24,7 +24,7 @@ binwalk -Me /tmp/firmware.bin
 > binwalk --exclude=jpeg,png,gif /tmp/firmware.bin
 > ```
 >
-> The signature names are displayed under the `Signature Name` column of the [signature list](../Supported-Signatures).
+> The signature names are displayed under the `Signature Name` column of the [signature list](./Supported-Signatures).
 
 ## Output
 
