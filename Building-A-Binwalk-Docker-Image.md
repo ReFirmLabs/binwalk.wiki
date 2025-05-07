@@ -32,7 +32,7 @@ sudo docker build -t binwalkv3 .
 Run the `binwalkv3` docker container:
 
 ```bash
-sudo docker run -t -v.:/analysis binwalkv3 -Me firmware.bin
+sudo docker run -t -v "$PWD":/analysis binwalkv3 -Me firmware.bin
 ```
 
 > [!NOTE]
@@ -41,4 +41,4 @@ sudo docker run -t -v.:/analysis binwalkv3 -Me firmware.bin
 > [!TIP]
 > The default user ID of the docker container is `1000`; if you wish to run with a different user ID (e.g., `1001`):
 > ```
-> sudo docker run -t -v.:/analysis -u 1001 binwalkv3 -Me firmware.bin
+> sudo docker run -t -v "$PWD":/analysis -u 1001 binwalkv3 -Me firmware.bin
