@@ -1,1 +1,1 @@
-cargo install binwalk
+installing binwalk with cargo (rust).
